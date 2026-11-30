@@ -7,9 +7,6 @@ namespace ProjectDbStarter.Controllers
     public class TeamController : Controller
     {
         private readonly BowlingDbContext _db;
-
-
-
         public TeamController(BowlingDbContext db)
         {
             _db = db;
