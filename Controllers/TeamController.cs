@@ -13,6 +13,7 @@ namespace ProjectDbStarter.Controllers
             _db = db;
         }
 
+        [Authorize(Policy = "AdminOnly")]
         public IActionResult Index()
         {
             // Order for predictable display

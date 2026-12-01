@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using ProjectDbStarter.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ProjectDbStarter.ViewModels
 {
@@ -16,5 +17,6 @@ namespace ProjectDbStarter.ViewModels
         public bool RegistrationPaid { get; set; }
         public DateTime? PaymentDate { get; set; }
         public List<Player> Players { get; set; } = new List<Player>();
+        public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];
     }
 }
