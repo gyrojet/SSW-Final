@@ -35,28 +35,27 @@ public class AdminController : Controller
         return options;
     }
 
-    [HttpGet]
-    public IActionResult MarkPaid(int id)
+    //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
+    public IActionResult Index(string? division, bool? paid)
     {
-        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
-        if(team == null)
-        {
-            return NotFound();
-        }
-
-        //must be at 4 players to be marked as paid
-        if(team.Players.Count == 4)
-        {
-            team.RegistrationPaid = true;
-            team.PaymentDate = DateTime.Today;
-            _db.SaveChanges();
-        }
-
-        TempData["markPaidErr"] = "A team must have 4 players to pay their fee.";
-        
-        return RedirectToAction("EditTeam", new {id = team.TeamId});
+        return View();
     }
 
+    //TODO - Create Team, same as registration, however players are NOT necessary - UNCLAIMED, however please let me know if edits
+    //to the vm are made so I can adjust Edit as needed!
+    [HttpGet]
+    public IActionResult CreateTeam()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult CreateTeam(EditTeamVm vm)
+    {
+        return View();
+    }
+
+    //Edit Team - Jayden WIP
     [HttpGet]
     public IActionResult EditTeam(int id)
     {
@@ -79,6 +78,27 @@ public class AdminController : Controller
          
     }
 
+    [HttpPost]
+    public IActionResult EditTeam(EditTeamVm vm)
+    {
+
+        return View(); 
+         
+    }
+
+    //TODO - Delete Team, Delete a team (and its players).
+    public IActionResult DeleteTeam(int id)
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult DeleteTeamConfirmed(int id)
+    {
+        return View();
+    }
+
+    //ManagePlayers - Jayden WIP 90% Done
     [HttpGet]
     public IActionResult ManagePlayers(int id)
     {
@@ -89,6 +109,60 @@ public class AdminController : Controller
         }
 
         return View(team);
+    }
+
+    //AddPlayer - Jayden
+    public IActionResult AddPlayer(int teamId)
+    {
+        return View();
+    }
+
+    //vm hasnt been created yet
+    /*public IActionResult AddPlayer(EditPlayerVm vm)
+    {
+        return View();
+    }
+    */
+
+    //RemovePlayer - Jayden
+    public IActionResult RemovePlayer(int id)
+    {
+        return View();
+    }
+
+    //MarkPaid - Jayden WIP, 90% done
+    [HttpGet]
+    public IActionResult MarkPaid(int id)
+    {
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+
+        //must be at 4 players to be marked as paid
+        if(team.Players.Count == 4)
+        {
+            team.RegistrationPaid = true;
+            team.PaymentDate = DateTime.Today;
+            _db.SaveChanges();
+        }
+
+        TempData["markPaidErr"] = "A team must have 4 players to pay their fee.";
+        
+        return RedirectToAction("EditTeam", new {id = team.TeamId});
+    }
+
+    //TODO - Summary, Show overall registration summary (e.g., total fees). - UNCLAIMED
+    public IActionResult Summary()
+    {
+        return View();
+    }
+
+    //TODO - DivisionSummary, Show Summary Grouped by Division
+    public IActionResult DivisionSummary()
+    {
+        return View();
     }
 }
 }
