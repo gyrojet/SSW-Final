@@ -36,6 +36,28 @@ public class AdminController : Controller
     }
 
     [HttpGet]
+    public IActionResult MarkPaid(int id)
+    {
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+
+        //must be at 4 players to be marked as paid
+        if(team.Players.Count == 4)
+        {
+            team.RegistrationPaid = true;
+            team.PaymentDate = DateTime.Today;
+            _db.SaveChanges();
+        }
+
+        TempData["markPaidErr"] = "A team must have 4 players to pay their fee.";
+        
+        return RedirectToAction("EditTeam", new {id = team.TeamId});
+    }
+
+    [HttpGet]
     public IActionResult EditTeam(int id)
     {
         var team = _db.Teams.Include(t => t.Players).FirstOrDefault(m => m.TeamId == id);
@@ -60,7 +82,13 @@ public class AdminController : Controller
     [HttpGet]
     public IActionResult ManagePlayers(int id)
     {
-        return View();
+        var team = _db.Teams.Include(t => t.Players).FirstOrDefault(m => m.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+
+        return View(team);
     }
 }
 }

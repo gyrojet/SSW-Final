@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProjectDbStarter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b92a0b819e4789808c904e0dc6630d5f209d570")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProjectDbStarter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProjectDbStarter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
