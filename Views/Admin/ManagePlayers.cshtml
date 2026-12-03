@@ -27,12 +27,7 @@
                     <td>@player.City</td>
                     <td>@player.Province</td>
                     <td>
-                        <a asp-controller="Admin" asp-action="EditPlayer" asp-route-id="@Model.TeamId" class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil"></i>
-                        </a>
-                    </td>
-                    <td>
-                        <a asp-controller="Admin" asp-action="DeletePlayer" asp-route-id="@Model.TeamId" class="btn btn-sm btn-outline-danger ms-1">
+                        <a asp-controller="Admin" asp-action="RemovePlayer" asp-route-id="@player.PlayerId" class="btn btn-sm btn-outline-danger ms-1">
                             <i class="bi bi-trash"></i>
                         </a>
                     </td>

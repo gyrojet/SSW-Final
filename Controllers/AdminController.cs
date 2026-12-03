@@ -127,7 +127,26 @@ public class AdminController : Controller
     //RemovePlayer - Jayden
     public IActionResult RemovePlayer(int id)
     {
-        return View();
+        var player = _db.Players.FirstOrDefault(p => p.PlayerId ==id);
+        if(player == null)
+        {
+            return NotFound();
+        }
+        return View(player);
+    }
+
+    [HttpPost]
+    public IActionResult RemovePlayer(Player player)
+    {
+        if (ModelState.IsValid)
+        {
+            int teamId = player.TeamId;
+            _db.Players.Remove(player);
+            _db.SaveChanges();
+            return RedirectToAction("ManagePlayers", new {id = teamId});
+        }
+
+        return View(player);
     }
 
     //MarkPaid - Jayden WIP, 90% done
