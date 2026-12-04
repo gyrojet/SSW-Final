@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ProjectDbStarter.ViewModels
 {
-    public class AdminIndexVM
+    public class AdminIndexVm
     {
-        public int DivisionId {get; set;}
-        public bool RegistrationPaid { get; set; }
+        public int? DivisionId {get; set;}
+        public bool? RegistrationPaid { get; set; }
 
         public List<Team> Teams {get; set;}
         public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];

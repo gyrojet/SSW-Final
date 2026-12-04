@@ -36,12 +36,28 @@ public class AdminController : Controller
     }
 
     //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
-    public IActionResult Index(string? division, bool? paid)
+    public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
         var teams = _db.Teams.ToList();
 
+        if (divisionId.HasValue)
+        {
+            teams = teams.Where(t => t.DivisionId == divisionId).ToList();
+        }
+
+        if (registrationPaid.HasValue)
+        {
+            teams = teams.Where(t => t.RegistrationPaid == registrationPaid).ToList();
+        }
+
+        var vm = new AdminIndexVm();
+        vm.Teams = teams;
+        vm.DivisionOptions = BuildDivisionOptions();
+        vm.DivisionId = divisionId;
+        vm.RegistrationPaid = registrationPaid;
+
   
-        return View(teams);
+        return View(vm);
     }
 
     //TODO - Create Team, same as registration, however players are NOT necessary - UNCLAIMED, however please let me know if edits

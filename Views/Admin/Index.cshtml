@@ -1,6 +1,44 @@
+@using Microsoft.AspNetCore.Http.Features
 @using ProjectDbStarter.Models
-@model IEnumerable<Team>
+@model ProjectDbStarter.ViewModels.AdminIndexVm;
 
 <form method="get">
-    <select
+    <div>
+        Division ID: 
+        <select asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
+            <option value="">All Divisions</option>
+        </select>
+    </div>
+    <div>
+        Registration Status: 
+        <select asp-for="RegistrationPaid" class="form-select">
+            <option value="">All Teams</option>
+            <option value="true">Paid Teams</option>
+            <option value="false">Unpaid Teams</option>
+        </select>
+    </div>
+    <button action="submit" class="btn btn-secondary">Filter Display</button>
 </form>
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Team Id</th>
+            <th>Team Name</th>
+            <th>Division</th>
+            <th>Registration Paid?</th>
+            <th>Payment Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Team team in Model.Teams){
+            var divisionName = Model.DivisionOptions.FirstOrDefault(d => d.Value == team.DivisionId.ToString());
+            <tr>
+                <td>@team.TeamId</td>
+                <td>@team.TeamName</td>
+                <td>@divisionName.Text</td>
+                <td>@team.RegistrationPaid</td>
+                <td>@team.PaymentDate</td>
+            </tr>
+        }
+    </tbody>
+</table>
