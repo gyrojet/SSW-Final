@@ -132,7 +132,7 @@ public class AdminController : Controller
         team.PaymentDate = vm.PaymentDate;
 
         _db.SaveChanges();
-        return RedirectToAction("Index", "Team");
+        return RedirectToAction("Index", "Admin");
          
     }
 

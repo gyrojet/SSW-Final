@@ -27,7 +27,8 @@
         @if((Model.PaymentDate).HasValue)
         {
             <label>Payment Date: </label>
-            <input asp-for="PaymentDate" readonly/>
+            <input type="hidden" asp-for="PaymentDate" readonly/>
+            <input readonly value="@Model.PaymentDate.Value.ToString("yyyy-MM-dd")"/>
         }
     </div>
     <!--Keeping table formats but adding hidde3n inputs for asp use-->
