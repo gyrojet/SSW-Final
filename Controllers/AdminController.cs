@@ -46,7 +46,8 @@ public class AdminController : Controller
     [HttpGet]
     public IActionResult CreateTeam()
     {
-        return View();
+        var vm = new EditTeamVm();
+        return View(vm);
     }
 
     [HttpPost]
@@ -81,8 +82,24 @@ public class AdminController : Controller
     [HttpPost]
     public IActionResult EditTeam(EditTeamVm vm)
     {
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+        
+        var team = _db.Teams.Include(t => t.Players).FirstOrDefault(m => m.TeamId == vm.TeamId);
+        if(team == null)
+        {
+            return NotFound();
+        }
 
-        return View(); 
+        team.TeamName = vm.TeamName;
+        team.DivisionId = vm.DivisionId;
+        team.RegistrationPaid = vm.RegistrationPaid;
+        team.PaymentDate = vm.PaymentDate;
+
+        _db.SaveChanges();
+        return RedirectToAction("Index", "Team");
          
     }
 
@@ -98,7 +115,7 @@ public class AdminController : Controller
         return View();
     }
 
-    //ManagePlayers - Jayden WIP 90% Done
+    //ManagePlayers - Jayden
     [HttpGet]
     public IActionResult ManagePlayers(int id)
     {

@@ -1,6 +1,7 @@
 @using ProjectDbStarter.Models
 @model ProjectDbStarter.ViewModels.EditTeamVm
 <h1>Edit Team</h1>
+<div asp-validation-summary="All"></div>
 <form method="post" asp-controller="Admin" asp-action="EditTeam">
     <div>
         ID: 
@@ -13,12 +14,13 @@
     </div>
     <div>
         Division ID: 
-        <select asp-asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
+        <select asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
             <option value="">-- Select a Category --</option>
         </select>
     </div>
     <div>
         Registration Paid?: 
+        <input type="hidden" asp-for="RegistrationPaid"/> 
         <input asp-for="RegistrationPaid" disabled/>
     </div>
     <div>
@@ -28,6 +30,7 @@
             <input asp-for="PaymentDate" readonly/>
         }
     </div>
+    <!--Keeping table formats but adding hidde3n inputs for asp use-->
     <div>
         <table class="table table-striped table-bordered">
             <thead>
@@ -36,6 +39,8 @@
                     <th>Player Name</th>
                     <th>City</th>
                     <th>Province</th>
+                    <th>Email</th>
+                    <th>Phone</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,6 +51,8 @@
                         <td>@player.PlayerName</td>
                         <td>@player.City</td>
                         <td>@player.Province</td>
+                        <td>@player.Email</td>
+                        <td>@player.Phone</td>
                     </tr>
                 }
             </tbody>
@@ -64,4 +71,5 @@
                 </a>
             }
     </div>
+    <button action="submit" class="btn btn-primary">Update Team</button>
     </form>
