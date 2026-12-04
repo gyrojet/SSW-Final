@@ -62,15 +62,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Register">Register Now!</a>
                         </li>
+                    @if(User.HasClaim("IsAdmin", "true"))
+                    {
+                        //Admin Index shortcut will go here
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Index">All Teams</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="CreateTeam">Create Team</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Paid">Paid Teams</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Register">Register Now!</a>
-                        </li>
+                    }
+
                     </ul>
 
                 </div>

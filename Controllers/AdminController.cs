@@ -47,13 +47,27 @@ public class AdminController : Controller
     public IActionResult CreateTeam()
     {
         var vm = new EditTeamVm();
+        vm.DivisionOptions = BuildDivisionOptions();
         return View(vm);
     }
 
     [HttpPost]
     public IActionResult CreateTeam(EditTeamVm vm)
     {
-        return View();
+            if (!ModelState.IsValid)
+            {
+                return View(vm);
+            }
+            Team team = new Team();
+
+            team.TeamName = vm.TeamName;
+            team.DivisionId = vm.DivisionId;
+
+            _db.Teams.Add(team);
+            _db.SaveChanges();
+
+            //get db team, push id forward to edit to continue creation with re-used logic
+            return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
     //Edit Team - Jayden WIP
