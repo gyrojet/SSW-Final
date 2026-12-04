@@ -49,7 +49,11 @@
                     </tr>
                 }
             </tbody>
-        </table> 
+        </table>
+    @if(TempData["markPaidErr"] != null)
+    {
+        <div class="text-danger">@TempData["markPaidErr"]</div>
+    } 
     <a asp-controller="Admin" asp-action="ManagePlayers" asp-route-id="@Model.TeamId" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-pencil"></i> Manage Players
     </a> 
