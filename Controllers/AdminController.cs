@@ -38,7 +38,10 @@ public class AdminController : Controller
     //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
     public IActionResult Index(string? division, bool? paid)
     {
-        return View();
+        var teams = _db.Teams.ToList();
+
+  
+        return View(teams);
     }
 
     //TODO - Create Team, same as registration, however players are NOT necessary - UNCLAIMED, however please let me know if edits
