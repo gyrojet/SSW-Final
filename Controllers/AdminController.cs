@@ -252,10 +252,21 @@ public class AdminController : Controller
         return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
-    //TODO - Summary, Show overall registration summary (e.g., total fees). - UNCLAIMED
+    //TODO - Summary, Show overall registration summary (e.g., total fees). - TYLER
+    [HttpGet]
     public IActionResult Summary()
     {
-        return View();
+        // get a list of all teams with players included
+        List<Team> teams = _db.Teams
+                        .Include(p => p.Players)
+                        .ToList();
+
+        // if for whatever reason this is null, throw an error
+        if (teams is null)
+            return NotFound();
+
+        // send collection to view
+        return View(teams);
     }
 
     //TODO - DivisionSummary, Show Summary Grouped by Division
