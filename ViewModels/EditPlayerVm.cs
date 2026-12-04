@@ -9,6 +9,9 @@ namespace ProjectDbStarter.ViewModels
         public string PlayerName { get; set; } = "";
 
         [Required]
+        public int TeamId {get; set;}
+
+        [Required]
         [StringLength(50)]
         public string City { get; set; } = "";
 
@@ -20,8 +23,7 @@ namespace ProjectDbStarter.ViewModels
         public string Email { get; set; } = "";
 
         [Required]
-        [StringLength(10, MinimumLength = 10, ErrorMessage ="Phone Number must be a valid, 10 digit contact.")]
-        [RegularExpression(@"^\d+$", ErrorMessage = "Phone Number Must be Numeric.")]
+        [Phone]
         public string Phone { get; set; } = "";
     }
 }

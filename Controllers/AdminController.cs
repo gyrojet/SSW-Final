@@ -112,22 +112,50 @@ public class AdminController : Controller
     }
 
     //AddPlayer - Jayden
-    public IActionResult AddPlayer(int teamId)
+    [HttpGet]
+    public IActionResult AddPlayer(int id)
     {
-        return View();
+        var team = _db.Teams.Include(p => p.Players).FirstOrDefault(t => t.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+        if(team.Players.Count >= 4)
+        {
+            TempData["addError"] = "Teams max out at 4 players, an additional member cannot be added at this time.";
+            return RedirectToAction("ManagePlayers", new {id = id});
+        }
+        var vm = new EditPlayerVm();
+        vm.TeamId = team.TeamId;
+        return View(vm);
     }
 
-    //vm hasnt been created yet
-    /*public IActionResult AddPlayer(EditPlayerVm vm)
+    [HttpPost]
+    public IActionResult AddPlayer(EditPlayerVm vm)
     {
-        return View();
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+        
+        Player player = new Player();
+        player.PlayerName = vm.PlayerName;
+        player.City = vm.City;
+        player.Province = vm.Province;
+        player.Email = vm.Email;
+        player.Phone = vm.Phone;
+        player.TeamId = vm.TeamId;
+
+        _db.Players.Add(player);
+        _db.SaveChanges();
+        return RedirectToAction("ManagePlayers", new {id = vm.TeamId});
     }
-    */
+    
 
     //RemovePlayer - Jayden
     public IActionResult RemovePlayer(int id)
     {
-        var player = _db.Players.FirstOrDefault(p => p.PlayerId ==id);
+        var player = _db.Players.FirstOrDefault(p => p.PlayerId == id);
         if(player == null)
         {
             return NotFound();
