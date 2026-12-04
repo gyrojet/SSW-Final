@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Text.RegularExpressions;
 
 namespace ProjectDbStarter.Controllers
 {
@@ -272,7 +273,18 @@ public class AdminController : Controller
     //TODO - DivisionSummary, Show Summary Grouped by Division
     public IActionResult DivisionSummary()
     {
-        return View();
+        // get a list of lists, one for each division
+        // be sure to get division name
+        List<List<Team>> teamsByDivision = _db.Teams
+                                            .Include(p => p.Players)
+                                            .GroupBy(d => d.DivisionId)
+                                            .Select(group => group.ToList())
+                                            .ToList();
+
+        if (teamsByDivision is null)
+            return NotFound();
+
+        return View(teamsByDivision);
     }
 }
 }
