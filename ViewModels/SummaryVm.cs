@@ -12,5 +12,7 @@ namespace ProjectDbStarter.Models
         public int SpacesRemaining;
         public int TotalPlayers;
         public int RegistrationFees;
+        public int DivisionId;
+        public string DivisionName = "default";
     }
 }

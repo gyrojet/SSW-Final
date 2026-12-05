@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace ProjectDbStarter.Controllers
 {
@@ -63,6 +64,40 @@ public class AdminController : Controller
         return summary;
     }
 
+    public SummaryVm GetDivisionSummary(List<Team> teams)
+    {
+        SummaryVm summary = new SummaryVm();
+
+        int totalTeams = teams.Count;           // total number of teams in the list
+        int teamsWithFour = teams.Count(t => t.Players.Count == 4);
+        int teamsWithoutFour = teams.Count(t => t.Players.Count < 4);
+
+        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
+        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
+
+        int spacesRemaining = 50 - totalTeams;
+        int totalPlayers = teams.Sum(t => t.Players.Count);
+        int totalFees = (200*teamsPaid);
+
+        int divId = teams.First().DivisionId;
+        string? divName = (from division in _db.Divisions
+                          where division.DivisionId == divId
+                          select division.DivisionName).FirstOrDefault();
+
+        summary.TotalTeams = totalTeams;
+        summary.TeamsWithFourPlayers = teamsWithFour;
+        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
+        summary.PaidTeams = teamsPaid;
+        summary.UnpaidTeams = teamsNotPaid;
+        summary.SpacesRemaining = spacesRemaining;
+        summary.TotalPlayers= totalPlayers;
+        summary.RegistrationFees = totalFees;
+        summary.DivisionId = divId;
+        summary.DivisionName = divName;
+
+        return summary;
+    }
+
     //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
     public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
@@ -84,7 +119,6 @@ public class AdminController : Controller
         vm.DivisionId = divisionId;
         vm.RegistrationPaid = registrationPaid;
 
-  
         return View(vm);
     }
 
@@ -300,6 +334,7 @@ public class AdminController : Controller
     }
 
     //TODO - DivisionSummary, Show Summary Grouped by Division
+    [HttpGet]
     public IActionResult DivisionSummary()
     {
         // get a list of lists, one for each division
@@ -313,7 +348,15 @@ public class AdminController : Controller
         if (teamsByDivision is null)
             return NotFound();
 
-        return View(teamsByDivision);
+        List<SummaryVm> summaries = new();
+
+        foreach(List<Team> division in teamsByDivision)
+        {
+            SummaryVm svm = GetDivisionSummary(division);
+            summaries.Add(svm);        
+        }
+
+        return View(summaries);
     }
 }
 }

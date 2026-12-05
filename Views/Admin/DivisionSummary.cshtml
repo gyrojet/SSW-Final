@@ -1,44 +1,33 @@
 @using System.Globalization
-@model List<List<Team>>
+@model List<SummaryVm>
 
 <h1>Tournament Summary</h1>
 <h4>Totals by Division</h4>
 <div class="container">
-    @foreach(List<Team> divList in Model)
+    @foreach(SummaryVm summary in Model)
     {
-        int numTeams = divList.Count;
-        int numPaidTeams = 0;
-        int totalFees = 0;
-
-        <div class="row">
-            <h5>Division @divList.First().DivisionId</h5>
-
-            @foreach(Team team in divList)
-            {
-                if (team.RegistrationPaid)
-                {
-                    // add to number of paid teams
-                    numPaidTeams++;
-
-                    // Add an additional 200 dollars worth of fees
-                    totalFees += 200;
-                }
-            }
-
+        <h4>@summary.DivisionId : @summary.DivisionName</h4>
             <table class="table table-striped table-bordered">
                 <tr>
                     <th>Total # of Teams</th>
-                    <th># of Paid Teams</th>
-                    <th>Total Fees Paid</th>
+                    <th>Teams with 4 Players</th>
+                    <th>Teams with less than 4 Players</th>
+                    <th>Paid Teams</th>
+                    <th>Unpaid Teams</th>
+                    <th>Total Players</th>
+                    <th>Total Fees</th>
                 </tr>
 
                 <tr>
-                    <td>@numTeams</td>
-                    <td>@numPaidTeams</td>
-                    <td>@totalFees.ToString("C2", new CultureInfo("en-CA"))</td>
+                    <td>@summary.TotalTeams</td>
+                    <td>@summary.TeamsWithFourPlayers</td>
+                    <td>@summary.TeamsWithLessThanFourPlayers</td>
+                    <td>@summary.PaidTeams</td>
+                    <td>@summary.UnpaidTeams</td>
+                    <td>@summary.TotalPlayers</td>
+                    <td>@summary.RegistrationFees.ToString("C2")</td>
                 </tr>
             </table>
-        </div>
     }
 </div>
 
