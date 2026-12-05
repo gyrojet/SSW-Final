@@ -36,6 +36,33 @@ public class AdminController : Controller
         return options;
     }
 
+    public SummaryVm GetTotalSummary(List<Team> teams)
+    {
+        SummaryVm summary = new SummaryVm();
+
+        int totalTeams = teams.Count;           // total number of teams in the list
+        int teamsWithFour = teams.Count(t => t.Players.Count == 4);
+        int teamsWithoutFour = teams.Count(t => t.Players.Count < 4);
+
+        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
+        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
+
+        int spacesRemaining = 50 - totalTeams;
+        int totalPlayers = teams.Sum(t => t.Players.Count);
+        int totalFees = (200*teamsPaid);
+
+        summary.TotalTeams = totalTeams;
+        summary.TeamsWithFourPlayers = teamsWithFour;
+        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
+        summary.PaidTeams = teamsPaid;
+        summary.UnpaidTeams = teamsNotPaid;
+        summary.SpacesRemaining = spacesRemaining;
+        summary.TotalPlayers= totalPlayers;
+        summary.RegistrationFees = totalFees;
+
+        return summary;
+    }
+
     //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
     public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
@@ -266,8 +293,10 @@ public class AdminController : Controller
         if (teams is null)
             return NotFound();
 
+        SummaryVm vm = GetTotalSummary(teams);
+
         // send collection to view
-        return View(teams);
+        return View(vm);
     }
 
     //TODO - DivisionSummary, Show Summary Grouped by Division

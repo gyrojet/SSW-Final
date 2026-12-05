@@ -1,7 +1,7 @@
 @using System.Globalization
-@model List<Team>
+@model SummaryVm
 
-@{
+@* @{
     int numTeams = Model.Count;
     int numPaidTeams = 0;
     int totalFees = 0;
@@ -19,7 +19,7 @@
             totalFees += 200;
         }
     }
-}
+} *@
 
 <h1>Tournament Summary</h1>
 <h4>Total</h4>
@@ -27,14 +27,24 @@
 <table class="table table-striped table-bordered">
     <tr>
         <th>Total # of Teams</th>
-        <th># of Paid Teams</th>
-        <th>Total Fees Paid</th>
+        <th>Teams with 4 Players</th>
+        <th>Teams with less than 4 Players</th>
+        <th>Paid Teams</th>
+        <th>Unpaid Teams</th>
+        <th>Spaces Remaining</th>
+        <th>Total Players</th>
+        <th>Total Fees</th>
     </tr>
 
     <tr>
-        <td>@numTeams</td>
-        <td>@numPaidTeams</td>
-        <td>@totalFees.ToString("C2", new CultureInfo("en-CA"))</td>
+        <td>@Model.TotalTeams</td>
+        <td>@Model.TeamsWithFourPlayers</td>
+        <td>@Model.TeamsWithLessThanFourPlayers</td>
+        <td>@Model.PaidTeams</td>
+        <td>@Model.UnpaidTeams</td>
+        <td>@Model.SpacesRemaining</td>
+        <td>@Model.TotalPlayers</td>
+        <td>@Model.RegistrationFees.ToString("C2")</td>
     </tr>
 </table>
 
