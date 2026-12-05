@@ -1,26 +1,6 @@
 @using System.Globalization
 @model List<List<Team>>
 
-@* @{
-    int numTeams = Model.Count;
-    int numPaidTeams = 0;
-    int totalFees = 0;
-
-    // Get total number of paying teams, alongside the fees they've paid, at $200 a team
-    foreach(Team team in Model) 
-    {
-        // if a team is paid for:
-        if (team.RegistrationPaid)
-        {
-            // add to number of paid teams
-            numPaidTeams++;
-
-            // Add an additional 200 dollars worth of fees
-            totalFees += 200;
-        }
-    }
-} *@
-
 <h1>Tournament Summary</h1>
 <h4>Totals by Division</h4>
 <div class="container">
