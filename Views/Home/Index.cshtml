@@ -1,11 +1,13 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
-
+<!--TODO - Better initial index, make more visually appealing and have an entry button in the centre 
+    I'm thinking it could go to the admin index for authorized users, and paid teams for public access?-->
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
     <p><a href="/Team">Team Page</a></p>
+    <p><a asp-action="Index" asp-controller="Admin">Admin Index</a></p>
     <p><a asp-action="Logout" asp-controller="Auth">Logout Test</a></p>
     <p><a asp-controller="Team" asp-action="Register">Register a Team</a></p>
     <p><a asp-controller="Team" asp-action="Paid">View Paid Teams</a></p>

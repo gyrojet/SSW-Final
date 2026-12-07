@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/ProjectDbStarter.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
 <body>
     <header>
@@ -46,18 +47,12 @@
                     </button>
 
                 </div>
-
+                <!--TODO - Have navbar show public views by default, conditionally display policy protected views for admin authorized users-->
                 <div class="collapse navbar-collapse position-absolute end-0 top-100 bg-white border rounded shadow p-3"
                      id="navbarSupportedContent"
                      style="z-index: 1000; width: 220px;">
 
                     <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Index">All Teams</a>
                         </li>
@@ -67,11 +62,25 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Register">Register Now!</a>
                         </li>
+                    @if(User.HasClaim("IsAdmin", "true"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Filtered Team List</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="CreateTeam">Create Team</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Summary">Tournament Summary</a>
+                        </li>
+                    }
+
                     </ul>
 
                 </div>
             </div>
         </nav>
+
     </header>
 
     <div class="container">
