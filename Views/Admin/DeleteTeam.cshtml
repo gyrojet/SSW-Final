@@ -1,1 +1,34 @@
-@model ProjectDbStarter.Models.Team
+@model ProjectDbStarter.ViewModels.DeleteTeamVm
+
+<h3>Confirm Deletion - This Will Permanently Remove This Team and All it's Players</h3>
+<div>
+    <input type="hidden" asp-for="@Model.team.TeamId"/>
+    <input type="hidden" asp-for="@Model.team.TeamName"/>
+    <input type="hidden" asp-for="@Model.team.DivisionId"/>
+    <input type="hidden" asp-for="@Model.team.RegistrationPaid"/>
+    <input type="hidden" asp-for="@Model.team.PaymentDate"/>
+    <input type="hidden" asp-for="@Model.team.Players"/>
+    <!--I like the consistency of this format so just using hidden inputs-->
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>Team ID</th>
+                <th>Name</th>
+                <th>Division</th>
+                <th>Paid</th>
+                <th>Payment Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.team.TeamId</td>
+                <td>@Model.team.TeamName</td>
+                <td>@Model.divisionName.Text</td>
+                <td>@Model.team.RegistrationPaid</td>
+                <td>@Model.team.PaymentDate.Value.ToString("yyyy-MM-dd")</td>
+            </tr>    
+        </tbody>
+    </table>
+    <a asp-action="DeleteTeamConfirmed" asp-route-id="@Model.team.TeamId" class="btn btn-danger">Delete</a>
+    <a asp-action="Index" class="btn btn-primary">Cancel</a>
+</div>

@@ -141,12 +141,46 @@ public class AdminController : Controller
 
     public IActionResult DeleteTeam(int id)
     {
-        return View();
+        var vm = new DeleteTeamVm();
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+
+        var divisionName = BuildDivisionOptions().FirstOrDefault(d => d.Value == team.DivisionId.ToString());
+        if(divisionName == null)
+        {
+            return NotFound();
+        }
+        
+        vm.divisionName = divisionName;
+        vm.team = team;
+        return View(vm);
     }
 
-    [HttpPost]
     public IActionResult DeleteTeamConfirmed(int id)
     {
+        var players = _db.Players.Where(p => p.TeamId == id).ToList();
+        if(players == null )
+        {
+            return NotFound();
+        }
+
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null )
+        {
+            return NotFound();
+        }
+        if (ModelState.IsValid)
+        {
+            _db.Players.RemoveRange(players);
+            _db.Teams.Remove(team);
+            _db.SaveChanges();
+            
+            return RedirectToAction("Index");
+        }
+        
         return View();
     }
 
