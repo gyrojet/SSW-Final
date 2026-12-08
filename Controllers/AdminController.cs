@@ -154,8 +154,8 @@ public class AdminController : Controller
             return NotFound();
         }
         
-        vm.divisionName = divisionName;
-        vm.team = team;
+        vm.DivisionName = divisionName;
+        vm.Team = team;
         return View(vm);
     }
 

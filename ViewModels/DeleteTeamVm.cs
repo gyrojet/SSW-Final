@@ -8,7 +8,7 @@ namespace ProjectDbStarter.ViewModels
 {
     public class DeleteTeamVm
     {
-        public Team team {get; set;}
-        public SelectListItem divisionName {get; set;}
+        public Team Team {get; set;} = new Team();
+        public SelectListItem DivisionName {get; set;} = new SelectListItem();
     }
 }

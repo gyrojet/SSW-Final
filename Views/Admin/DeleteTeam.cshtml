@@ -2,12 +2,12 @@
 
 <h3>Confirm Deletion - This Will Permanently Remove This Team and All it's Players</h3>
 <div>
-    <input type="hidden" asp-for="@Model.team.TeamId"/>
-    <input type="hidden" asp-for="@Model.team.TeamName"/>
-    <input type="hidden" asp-for="@Model.team.DivisionId"/>
-    <input type="hidden" asp-for="@Model.team.RegistrationPaid"/>
-    <input type="hidden" asp-for="@Model.team.PaymentDate"/>
-    <input type="hidden" asp-for="@Model.team.Players"/>
+    <input type="hidden" asp-for="@Model.Team.TeamId"/>
+    <input type="hidden" asp-for="@Model.Team.TeamName"/>
+    <input type="hidden" asp-for="@Model.Team.DivisionId"/>
+    <input type="hidden" asp-for="@Model.Team.RegistrationPaid"/>
+    <input type="hidden" asp-for="@Model.Team.PaymentDate"/>
+    <input type="hidden" asp-for="@Model.Team.Players"/>
     <!--I like the consistency of this format so just using hidden inputs-->
     <table class="table table-striped table-bordered">
         <thead>
@@ -21,14 +21,17 @@
         </thead>
         <tbody>
             <tr>
-                <td>@Model.team.TeamId</td>
-                <td>@Model.team.TeamName</td>
-                <td>@Model.divisionName.Text</td>
-                <td>@Model.team.RegistrationPaid</td>
-                <td>@Model.team.PaymentDate.Value.ToString("yyyy-MM-dd")</td>
+                <td>@Model.Team.TeamId</td>
+                <td>@Model.Team.TeamName</td>
+                <td>@Model.DivisionName.Text</td>
+                <td>@Model.Team.RegistrationPaid</td>
+                @if(Model.Team.PaymentDate.HasValue)
+                {
+                    <td>@Model.Team.PaymentDate.Value.ToString("yyyy-MM-dd")</td>
+                }  
             </tr>    
         </tbody>
     </table>
-    <a asp-action="DeleteTeamConfirmed" asp-route-id="@Model.team.TeamId" class="btn btn-danger">Delete</a>
+    <a asp-action="DeleteTeamConfirmed" asp-route-id="@Model.Team.TeamId" class="btn btn-danger">Delete</a>
     <a asp-action="Index" class="btn btn-primary">Cancel</a>
 </div>
