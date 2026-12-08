@@ -76,7 +76,7 @@ public class AdminController : Controller
                 return View(vm);
             }
             var teams = _db.Teams.ToList();
-            if (teams.Count() == 50)
+            if (teams.Count() == AppConstants.MaxTeamLimit)
             {
                 TempData["addErr"] = "Max of 50 teams. A previous team must be deleted prior to a new addition.";
                 return RedirectToAction("Index");
@@ -204,7 +204,7 @@ public class AdminController : Controller
         {
             return NotFound();
         }
-        if(team.Players.Count >= 4)
+        if(team.Players.Count >= AppConstants.MaxNumberOfPlayers)
         {
             TempData["addError"] = "Teams max out at 4 players, an additional member cannot be added at this time.";
             return RedirectToAction("ManagePlayers", new {id = id});
