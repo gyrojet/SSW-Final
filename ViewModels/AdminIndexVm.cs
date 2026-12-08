@@ -11,5 +11,7 @@ namespace ProjectDbStarter.ViewModels
 
         public List<Team> Teams {get; set;}
         public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];
+
+        public int remTeams {get; set;}
     }
 }

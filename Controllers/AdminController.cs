@@ -10,6 +10,7 @@ namespace ProjectDbStarter.Controllers
 [Authorize(Policy = "AdminOnly")]
 public class AdminController : Controller
 {
+    public const int TeamsLimit = 50;
     private readonly BowlingDbContext _db;
 
     public AdminController(BowlingDbContext db)
@@ -35,7 +36,6 @@ public class AdminController : Controller
         return options;
     }
 
-    //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
     public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
         var teams = _db.Teams.ToList();
@@ -55,13 +55,11 @@ public class AdminController : Controller
         vm.DivisionOptions = BuildDivisionOptions();
         vm.DivisionId = divisionId;
         vm.RegistrationPaid = registrationPaid;
-
+        vm.remTeams = TeamsLimit - teams.Count(); 
   
         return View(vm);
     }
 
-    //TODO - Create Team, same as registration, however players are NOT necessary - UNCLAIMED, however please let me know if edits
-    //to the vm are made so I can adjust Edit as needed!
     [HttpGet]
     public IActionResult CreateTeam()
     {
@@ -77,6 +75,12 @@ public class AdminController : Controller
             {
                 return View(vm);
             }
+            var teams = _db.Teams.ToList();
+            if (teams.Count() == 50)
+            {
+                TempData["addErr"] = "Max of 50 teams. A previous team must be deleted prior to a new addition.";
+                return RedirectToAction("Index");
+            }
             Team team = new Team();
 
             team.TeamName = vm.TeamName;
@@ -89,7 +93,6 @@ public class AdminController : Controller
             return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
-    //Edit Team - Jayden WIP
     [HttpGet]
     public IActionResult EditTeam(int id)
     {
@@ -136,7 +139,6 @@ public class AdminController : Controller
          
     }
 
-    //TODO - Delete Team, Delete a team (and its players).
     public IActionResult DeleteTeam(int id)
     {
         return View();
@@ -148,7 +150,6 @@ public class AdminController : Controller
         return View();
     }
 
-    //ManagePlayers - Jayden
     [HttpGet]
     public IActionResult ManagePlayers(int id)
     {
@@ -161,7 +162,6 @@ public class AdminController : Controller
         return View(team);
     }
 
-    //AddPlayer - Jayden
     [HttpGet]
     public IActionResult AddPlayer(int id)
     {
@@ -202,7 +202,6 @@ public class AdminController : Controller
     }
     
 
-    //RemovePlayer - Jayden
     public IActionResult RemovePlayer(int id)
     {
         var player = _db.Players.FirstOrDefault(p => p.PlayerId == id);
@@ -221,13 +220,13 @@ public class AdminController : Controller
             int teamId = player.TeamId;
             _db.Players.Remove(player);
             _db.SaveChanges();
+            
             return RedirectToAction("ManagePlayers", new {id = teamId});
         }
 
         return View(player);
     }
 
-    //MarkPaid - Jayden WIP, 90% done
     [HttpGet]
     public IActionResult MarkPaid(int id)
     {
@@ -252,13 +251,11 @@ public class AdminController : Controller
         return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
-    //TODO - Summary, Show overall registration summary (e.g., total fees). - UNCLAIMED
     public IActionResult Summary()
     {
         return View();
     }
 
-    //TODO - DivisionSummary, Show Summary Grouped by Division
     public IActionResult DivisionSummary()
     {
         return View();
