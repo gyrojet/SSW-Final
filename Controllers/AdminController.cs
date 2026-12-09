@@ -36,6 +36,67 @@ public class AdminController : Controller
         return options;
     }
 
+    public SummaryVm GetTotalSummary(List<Team> teams)
+    {
+        SummaryVm summary = new SummaryVm();
+
+        int totalTeams = teams.Count;           // total number of teams in the list
+        int teamsWithFour = teams.Count(t => t.Players.Count == AppConstants.MaxNumberOfPlayers);
+        int teamsWithoutFour = teams.Count(t => t.Players.Count < AppConstants.MaxNumberOfPlayers);
+
+        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
+        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
+
+        int spacesRemaining = AppConstants.MaxTeamLimit - totalTeams;
+        int totalPlayers = teams.Sum(t => t.Players.Count);
+        int totalFees = AppConstants.RegistrationFee*teamsPaid;
+
+        summary.TotalTeams = totalTeams;
+        summary.TeamsWithFourPlayers = teamsWithFour;
+        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
+        summary.PaidTeams = teamsPaid;
+        summary.UnpaidTeams = teamsNotPaid;
+        summary.SpacesRemaining = spacesRemaining;
+        summary.TotalPlayers= totalPlayers;
+        summary.RegistrationFees = totalFees;
+
+        return summary;
+    }
+
+    public SummaryVm GetDivisionSummary(List<Team> teams)
+    {
+        SummaryVm summary = new SummaryVm();
+
+        int totalTeams = teams.Count;           // total number of teams in the list
+        int teamsWithFour = teams.Count(t => t.Players.Count == AppConstants.MaxNumberOfPlayers);
+        int teamsWithoutFour = teams.Count(t => t.Players.Count < AppConstants.MaxNumberOfPlayers);
+
+        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
+        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
+
+        int spacesRemaining = AppConstants.MaxTeamLimit - totalTeams;
+        int totalPlayers = teams.Sum(t => t.Players.Count);
+        int totalFees = AppConstants.RegistrationFee*teamsPaid;
+
+        int divId = teams.First().DivisionId;
+        string? divName = (from division in _db.Divisions
+                          where division.DivisionId == divId
+                          select division.DivisionName).FirstOrDefault();
+
+        summary.TotalTeams = totalTeams;
+        summary.TeamsWithFourPlayers = teamsWithFour;
+        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
+        summary.PaidTeams = teamsPaid;
+        summary.UnpaidTeams = teamsNotPaid;
+        summary.SpacesRemaining = spacesRemaining;
+        summary.TotalPlayers= totalPlayers;
+        summary.RegistrationFees = totalFees;
+        summary.DivisionId = divId;
+        summary.DivisionName = divName;
+
+        return summary;
+    }
+
     public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
         var teams = _db.Teams.ToList();
@@ -287,12 +348,45 @@ public class AdminController : Controller
 
     public IActionResult Summary()
     {
-        return View();
+        // get a list of all teams with players included
+        List<Team> teams = _db.Teams
+                        .Include(p => p.Players)
+                        .ToList();
+
+        // if for whatever reason this is null, throw an error
+        if (teams is null)
+            return NotFound();
+
+        SummaryVm vm = GetTotalSummary(teams);
+
+        // send collection to view
+        return View(vm);
+
     }
 
     public IActionResult DivisionSummary()
     {
-        return View();
+        // get a list of lists, one for each division
+        // be sure to get division name
+        List<List<Team>> teamsByDivision = _db.Teams
+                                            .Include(p => p.Players)
+                                            .GroupBy(d => d.DivisionId)
+                                            .Select(group => group.ToList())
+                                            .ToList();
+
+        if (teamsByDivision is null)
+            return NotFound();
+
+        List<SummaryVm> summaries = new();
+
+        foreach(List<Team> division in teamsByDivision)
+        {
+            SummaryVm svm = GetDivisionSummary(division);
+            summaries.Add(svm);        
+        }
+
+        return View(summaries);
+
     }
 }
 }
