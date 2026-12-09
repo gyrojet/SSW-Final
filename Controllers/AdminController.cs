@@ -4,14 +4,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Text.RegularExpressions;
-using System.Globalization;
 
 namespace ProjectDbStarter.Controllers
 {
 [Authorize(Policy = "AdminOnly")]
 public class AdminController : Controller
 {
+    public const int TeamsLimit = 50;
     private readonly BowlingDbContext _db;
 
     public AdminController(BowlingDbContext db)
@@ -37,68 +36,6 @@ public class AdminController : Controller
         return options;
     }
 
-    public SummaryVm GetTotalSummary(List<Team> teams)
-    {
-        SummaryVm summary = new SummaryVm();
-
-        int totalTeams = teams.Count;           // total number of teams in the list
-        int teamsWithFour = teams.Count(t => t.Players.Count == 4);
-        int teamsWithoutFour = teams.Count(t => t.Players.Count < 4);
-
-        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
-        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
-
-        int spacesRemaining = 50 - totalTeams;
-        int totalPlayers = teams.Sum(t => t.Players.Count);
-        int totalFees = (200*teamsPaid);
-
-        summary.TotalTeams = totalTeams;
-        summary.TeamsWithFourPlayers = teamsWithFour;
-        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
-        summary.PaidTeams = teamsPaid;
-        summary.UnpaidTeams = teamsNotPaid;
-        summary.SpacesRemaining = spacesRemaining;
-        summary.TotalPlayers= totalPlayers;
-        summary.RegistrationFees = totalFees;
-
-        return summary;
-    }
-
-    public SummaryVm GetDivisionSummary(List<Team> teams)
-    {
-        SummaryVm summary = new SummaryVm();
-
-        int totalTeams = teams.Count;           // total number of teams in the list
-        int teamsWithFour = teams.Count(t => t.Players.Count == 4);
-        int teamsWithoutFour = teams.Count(t => t.Players.Count < 4);
-
-        int teamsPaid = teams.Count(t => t.RegistrationPaid == true);
-        int teamsNotPaid = teams.Count(t => t.RegistrationPaid != true);
-
-        int spacesRemaining = 50 - totalTeams;
-        int totalPlayers = teams.Sum(t => t.Players.Count);
-        int totalFees = (200*teamsPaid);
-
-        int divId = teams.First().DivisionId;
-        string? divName = (from division in _db.Divisions
-                          where division.DivisionId == divId
-                          select division.DivisionName).FirstOrDefault();
-
-        summary.TotalTeams = totalTeams;
-        summary.TeamsWithFourPlayers = teamsWithFour;
-        summary.TeamsWithLessThanFourPlayers = teamsWithoutFour;
-        summary.PaidTeams = teamsPaid;
-        summary.UnpaidTeams = teamsNotPaid;
-        summary.SpacesRemaining = spacesRemaining;
-        summary.TotalPlayers= totalPlayers;
-        summary.RegistrationFees = totalFees;
-        summary.DivisionId = divId;
-        summary.DivisionName = divName;
-
-        return summary;
-    }
-
-    //TODO - List teams, with optional filters (by division, paid/unpaid) - UNCLAIMED
     public IActionResult Index(int? divisionId, bool? registrationPaid)
     {
         var teams = _db.Teams.ToList();
@@ -118,12 +55,11 @@ public class AdminController : Controller
         vm.DivisionOptions = BuildDivisionOptions();
         vm.DivisionId = divisionId;
         vm.RegistrationPaid = registrationPaid;
-
+        vm.remTeams = TeamsLimit - teams.Count(); 
+  
         return View(vm);
     }
 
-    //TODO - Create Team, same as registration, however players are NOT necessary - UNCLAIMED, however please let me know if edits
-    //to the vm are made so I can adjust Edit as needed!
     [HttpGet]
     public IActionResult CreateTeam()
     {
@@ -139,6 +75,12 @@ public class AdminController : Controller
             {
                 return View(vm);
             }
+            var teams = _db.Teams.ToList();
+            if (teams.Count() == AppConstants.MaxTeamLimit)
+            {
+                TempData["addErr"] = "Max of 50 teams. A previous team must be deleted prior to a new addition.";
+                return RedirectToAction("Index");
+            }
             Team team = new Team();
 
             team.TeamName = vm.TeamName;
@@ -151,7 +93,6 @@ public class AdminController : Controller
             return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
-    //Edit Team - Jayden WIP
     [HttpGet]
     public IActionResult EditTeam(int id)
     {
@@ -198,19 +139,51 @@ public class AdminController : Controller
          
     }
 
-    //TODO - Delete Team, Delete a team (and its players).
     public IActionResult DeleteTeam(int id)
     {
-        return View();
+        var vm = new DeleteTeamVm();
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null)
+        {
+            return NotFound();
+        }
+
+        var divisionName = BuildDivisionOptions().FirstOrDefault(d => d.Value == team.DivisionId.ToString());
+        if(divisionName == null)
+        {
+            return NotFound();
+        }
+        
+        vm.DivisionName = divisionName;
+        vm.Team = team;
+        return View(vm);
     }
 
-    [HttpPost]
     public IActionResult DeleteTeamConfirmed(int id)
     {
+        var players = _db.Players.Where(p => p.TeamId == id).ToList();
+        if(players == null )
+        {
+            return NotFound();
+        }
+
+        var team = _db.Teams.FirstOrDefault(t => t.TeamId == id);
+        if(team == null )
+        {
+            return NotFound();
+        }
+        if (ModelState.IsValid)
+        {
+            _db.Players.RemoveRange(players);
+            _db.Teams.Remove(team);
+            _db.SaveChanges();
+            
+            return RedirectToAction("Index");
+        }
+        
         return View();
     }
 
-    //ManagePlayers - Jayden
     [HttpGet]
     public IActionResult ManagePlayers(int id)
     {
@@ -223,7 +196,6 @@ public class AdminController : Controller
         return View(team);
     }
 
-    //AddPlayer - Jayden
     [HttpGet]
     public IActionResult AddPlayer(int id)
     {
@@ -232,7 +204,7 @@ public class AdminController : Controller
         {
             return NotFound();
         }
-        if(team.Players.Count >= 4)
+        if(team.Players.Count >= AppConstants.MaxNumberOfPlayers)
         {
             TempData["addError"] = "Teams max out at 4 players, an additional member cannot be added at this time.";
             return RedirectToAction("ManagePlayers", new {id = id});
@@ -264,7 +236,6 @@ public class AdminController : Controller
     }
     
 
-    //RemovePlayer - Jayden
     public IActionResult RemovePlayer(int id)
     {
         var player = _db.Players.FirstOrDefault(p => p.PlayerId == id);
@@ -283,13 +254,13 @@ public class AdminController : Controller
             int teamId = player.TeamId;
             _db.Players.Remove(player);
             _db.SaveChanges();
+            
             return RedirectToAction("ManagePlayers", new {id = teamId});
         }
 
         return View(player);
     }
 
-    //MarkPaid - Jayden WIP, 90% done
     [HttpGet]
     public IActionResult MarkPaid(int id)
     {
@@ -314,49 +285,14 @@ public class AdminController : Controller
         return RedirectToAction("EditTeam", new {id = team.TeamId});
     }
 
-    //TODO - Summary, Show overall registration summary (e.g., total fees). - TYLER
-    [HttpGet]
     public IActionResult Summary()
     {
-        // get a list of all teams with players included
-        List<Team> teams = _db.Teams
-                        .Include(p => p.Players)
-                        .ToList();
-
-        // if for whatever reason this is null, throw an error
-        if (teams is null)
-            return NotFound();
-
-        SummaryVm vm = GetTotalSummary(teams);
-
-        // send collection to view
-        return View(vm);
+        return View();
     }
 
-    //TODO - DivisionSummary, Show Summary Grouped by Division
-    [HttpGet]
     public IActionResult DivisionSummary()
     {
-        // get a list of lists, one for each division
-        // be sure to get division name
-        List<List<Team>> teamsByDivision = _db.Teams
-                                            .Include(p => p.Players)
-                                            .GroupBy(d => d.DivisionId)
-                                            .Select(group => group.ToList())
-                                            .ToList();
-
-        if (teamsByDivision is null)
-            return NotFound();
-
-        List<SummaryVm> summaries = new();
-
-        foreach(List<Team> division in teamsByDivision)
-        {
-            SummaryVm svm = GetDivisionSummary(division);
-            summaries.Add(svm);        
-        }
-
-        return View(summaries);
+        return View();
     }
 }
 }
