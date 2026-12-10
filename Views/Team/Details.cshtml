@@ -1,23 +1,30 @@
 @using ProjectDbStarter.Models
-@model Team
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model ProjectDbStarter.ViewModels.TeamDetailsVm
 
-<h2>@Model.TeamName</h2>
+<h2>@Model.Team.TeamName</h2>
+
 <table class="table table-striped table-bordered align-middle">
     <thead class="table-light">
         <tr>
             <th>Team Id</th>
             <th>Division Id</th>
+            <th>Division Name</th>
             <th>Registration Paid?</th>
             <th>Payment Date</th>
         </tr>
     </thead>
     <tbody>
-            <tr>
-                <td>@Model.TeamId</td>
-                <td>@Model.DivisionId</td>
-                <td>@(Model.RegistrationPaid ? "Yes" : "No")</td>
-                <td>@Model.PaymentDate</td>
-            </tr>
+        @{
+            var divisionName = Model.DivisionOptions.FirstOrDefault(d => d.Value == Model.Team.DivisionId.ToString());
+        }
+        <tr>
+            <td>@Model.Team.TeamId</td>
+            <td>@Model.Team.DivisionId</td>
+            <td>@divisionName?.Text</td>
+            <td>@(Model.Team.RegistrationPaid ? "Yes" : "No")</td>
+            <td>@Model.Team.PaymentDate</td>
+        </tr>
     </tbody>
 </table>
 
@@ -33,7 +40,7 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var player in Model.Players)
+        @foreach (var player in Model.Team.Players)
         {
             <tr>
                 <td>@player.PlayerId</td>

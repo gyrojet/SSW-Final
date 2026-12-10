@@ -1,4 +1,6 @@
-﻿using ProjectDbStarter.Models;
+﻿using ProjectDbStarter.ViewModels;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using ProjectDbStarter.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -8,6 +10,7 @@ namespace ProjectDbStarter.Controllers
     public class TeamController : Controller
     {
         private readonly BowlingDbContext _db;
+
         public TeamController(BowlingDbContext db)
         {
             _db = db;
@@ -16,17 +19,16 @@ namespace ProjectDbStarter.Controllers
         [Authorize(Policy = "AdminOnly")]
         public IActionResult Index()
         {
-            // Order for predictable display
             var teams = _db.Teams.ToList();
 
             return View(teams);
-
         }
 
         public IActionResult Paid()
         {
             List<Team> teams = _db.Teams.ToList();
             List<Team> paidTeams = [];
+
             foreach (var team in teams)
             {
                 if (team.RegistrationPaid == true)
@@ -35,25 +37,33 @@ namespace ProjectDbStarter.Controllers
                 }
             }
 
-            return View(paidTeams);
+            TeamPaidVm vm = new TeamPaidVm();
+            vm.Teams = paidTeams;
+            vm.DivisionOptions = BuildDivisionOptions();
+
+            return View(vm);
         }
 
         public IActionResult Details(int id)
         {
-            var team = _db.Teams.Include(t => t.Players).FirstOrDefault(m => m.TeamId == id);
+            var team = _db.Teams.Include(t => t.Players)
+                .FirstOrDefault(m => m.TeamId == id);
+
             if (team == null)
             {
                 return NotFound();
             }
 
+            TeamDetailsVm vm = new TeamDetailsVm();
+            vm.Team = team;
+            vm.DivisionOptions = BuildDivisionOptions();
 
-            return View(team);
+            return View(vm);
         }
 
         [HttpGet]
         public IActionResult Register()
         {
-
             return View(new TeamRegisterVm());
         }
 
@@ -102,6 +112,24 @@ namespace ProjectDbStarter.Controllers
             _db.SaveChanges();
 
             return RedirectToAction("Details", new { id = team.TeamId });
+        }
+
+        public IEnumerable<SelectListItem> BuildDivisionOptions()
+        {
+            var options = new List<SelectListItem>();
+            var divisions = _db.Divisions.ToList();
+
+            foreach (var d in divisions)
+            {
+                //this could end up being an issue parsing back and forth?
+                options.Add(new SelectListItem
+                {
+                    Value = d.DivisionId.ToString(),
+                    Text = d.DivisionName
+                });
+            }
+
+            return options;
         }
     }
 }
