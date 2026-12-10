@@ -1,4 +1,6 @@
-﻿using ProjectDbStarter.Models;
+﻿using ProjectDbStarter.ViewModels;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using ProjectDbStarter.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -27,6 +29,7 @@ namespace ProjectDbStarter.Controllers
         {
             List<Team> teams = _db.Teams.ToList();
             List<Team> paidTeams = [];
+
             foreach (var team in teams)
             {
                 if (team.RegistrationPaid == true)
@@ -35,19 +38,28 @@ namespace ProjectDbStarter.Controllers
                 }
             }
 
-            return View(paidTeams);
+            TeamPaidVm vm = new TeamPaidVm();
+            vm.Teams = paidTeams;
+            vm.DivisionOptions = BuildDivisionOptions();
+
+            return View(vm);
         }
 
         public IActionResult Details(int id)
         {
-            var team = _db.Teams.Include(t => t.Players).FirstOrDefault(m => m.TeamId == id);
+            var team = _db.Teams.Include(t => t.Players)
+                .FirstOrDefault(m => m.TeamId == id);
+
             if (team == null)
             {
                 return NotFound();
             }
 
+            TeamDetailsVm vm = new TeamDetailsVm();
+            vm.Team = team;
+            vm.DivisionOptions = BuildDivisionOptions();
 
-            return View(team);
+            return View(vm);
         }
 
         [HttpGet]
@@ -102,6 +114,24 @@ namespace ProjectDbStarter.Controllers
             _db.SaveChanges();
 
             return RedirectToAction("Details", new { id = team.TeamId });
+        }
+
+        public IEnumerable<SelectListItem> BuildDivisionOptions()
+        {
+            var options = new List<SelectListItem>();
+            var divisions = _db.Divisions.ToList();
+
+            foreach (var d in divisions)
+            {
+                options.Add(new SelectListItem
+                {
+                    //this could end up being an issue parsing back and forth?
+                    Value = d.DivisionId.ToString(),
+                    Text = d.DivisionName
+                });
+            }
+
+            return options;
         }
     }
 }
