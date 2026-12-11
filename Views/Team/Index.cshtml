@@ -22,7 +22,11 @@
                 <td>@item.TeamName</td>
                 <td>@item.DivisionId</td>
                 <td>@(item.RegistrationPaid ? "Yes" : "No")</td>
-                <td>@item.PaymentDate</td>
+                @if(item.PaymentDate == null){
+                    <td>----</td>
+                }else{
+                    <td>@item.PaymentDate</td>
+                }
                 <td>
                     <a asp-controller="Admin" asp-action="EditTeam" asp-route-id="@item.TeamId" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-pencil"></i>

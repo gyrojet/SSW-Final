@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ProjectDbStarter</title>
+    <title>@ViewData["Title"] Bowlarara</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -16,16 +16,17 @@
         <nav class="navbar navbar-light bg-white border-bottom box-shadow mb-3 position-relative">
             <div class="container-fluid">
 
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    ProjectDbStarter
+                <a class="navbar-brand logo" asp-controller="Home" asp-action="Index">
+                    <img src="~/imgs/Logo.png" alt="Bowlarara-Logo" class="logo-image">
+                    <img src="~/imgs/Bowlarara.png" alt="Bowlarara-Logo" class="logo-text">
                 </a>
 
                 <div class="d-flex align-items-center gap-3">
-
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <span>
-                            Welcome, <span style="color: blue;">@User.Identity.Name</span>
+                        <span class="user-welcome">
+                            Welcome,
+                            <span class="user-name" style="color: blue;">@User.Identity.Name</span>
                         </span>
 
                         <form asp-action="Logout" asp-controller="Auth" method="post" class="mb-0">
@@ -47,7 +48,6 @@
                     </button>
 
                 </div>
-                <!--TODO - Have navbar show public views by default, conditionally display policy protected views for admin authorized users-->
                 <div class="collapse navbar-collapse position-absolute end-0 top-100 bg-white border rounded shadow p-3"
                      id="navbarSupportedContent"
                      style="z-index: 1000; width: 220px;">
@@ -91,8 +91,11 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - ProjectDbStarter -
+            &copy; 2026 - Bowlarara -
             <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+        <div class="container">
+            Group 3  Abdin - Tyler - Jayden 
         </div>
     </footer>
 

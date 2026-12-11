@@ -39,7 +39,7 @@
                 <td>@team.TeamId</td>
                 <td>@team.TeamName</td>
                 <td>@divisionName.Text</td>
-                <td>@team.RegistrationPaid</td>
+                <td>@(team.RegistrationPaid ? "Yes" : "No")</td>
                 <td>
                     <a asp-controller="Admin" asp-action="EditTeam" asp-route-id="@team.TeamId" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-pencil"></i>

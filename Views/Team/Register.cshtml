@@ -14,8 +14,200 @@
         <input asp-for="DivisionId" class="form-control" type="number" min="1" max="5"/>
         <span asp-validation-for="DivisionId" class="text-danger"></span>
     </div>
+    <div class="accordion" id="playersAccordion">
+        <!-- Player 1 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#player1">
+                    Player 1
+                </button>
+            </h2>
 
-    <p class="title">Player 1</p>
+            <div id="player1" class="accordion-collapse collapse"
+                data-bs-parent="#playersAccordion">
+                <div class="accordion-body">
+
+                    <div class="form-field">
+                        <label class="form-label">Player Name</label>
+                        <input asp-for="Player1.PlayerName" class="form-control" />
+                        <span asp-validation-for="Player1.PlayerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">City</label>
+                        <input asp-for="Player1.City" class="form-control" />
+                        <span asp-validation-for="Player1.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Province</label>
+                        <input asp-for="Player1.Province" class="form-control" />
+                        <span asp-validation-for="Player1.Province" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Player1.Email" class="form-control" />
+                        <span asp-validation-for="Player1.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Phone</label>
+                        <input asp-for="Player1.Phone" class="form-control" />
+                        <span asp-validation-for="Player1.Phone" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#player2">
+                    Player 2
+                </button>
+            </h2>
+
+            <div id="player2" class="accordion-collapse collapse"
+                data-bs-parent="#playersAccordion">
+                <div class="accordion-body">
+
+                    <div class="form-field">
+                        <label class="form-label">Player Name</label>
+                        <input asp-for="Player2.PlayerName" class="form-control" />
+                        <span asp-validation-for="Player2.PlayerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">City</label>
+                        <input asp-for="Player2.City" class="form-control" />
+                        <span asp-validation-for="Player2.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Province</label>
+                        <input asp-for="Player2.Province" class="form-control" />
+                        <span asp-validation-for="Player2.Province" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Player2.Email" class="form-control" />
+                        <span asp-validation-for="Player2.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Phone</label>
+                        <input asp-for="Player2.Phone" class="form-control" />
+                        <span asp-validation-for="Player2.Phone" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Player 3 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#player3">
+                    Player 3
+                </button>
+            </h2>
+
+            <div id="player3" class="accordion-collapse collapse"
+                data-bs-parent="#playersAccordion">
+                <div class="accordion-body">
+
+                    <div class="form-field">
+                        <label class="form-label">Player Name</label>
+                        <input asp-for="Player3.PlayerName" class="form-control" />
+                        <span asp-validation-for="Player3.PlayerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">City</label>
+                        <input asp-for="Player3.City" class="form-control" />
+                        <span asp-validation-for="Player3.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Province</label>
+                        <input asp-for="Player3.Province" class="form-control" />
+                        <span asp-validation-for="Player3.Province" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Player3.Email" class="form-control" />
+                        <span asp-validation-for="Player3.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Phone</label>
+                        <input asp-for="Player3.Phone" class="form-control" />
+                        <span asp-validation-for="Player3.Phone" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Player 4 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#player4">
+                    Player 4
+                </button>
+            </h2>
+
+            <div id="player4" class="accordion-collapse collapse"
+                data-bs-parent="#playersAccordion">
+                <div class="accordion-body">
+
+                    <div class="form-field">
+                        <label class="form-label">Player Name</label>
+                        <input asp-for="Player4.PlayerName" class="form-control" />
+                        <span asp-validation-for="Player4.PlayerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">City</label>
+                        <input asp-for="Player4.City" class="form-control" />
+                        <span asp-validation-for="Player4.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Province</label>
+                        <input asp-for="Player4.Province" class="form-control" />
+                        <span asp-validation-for="Player4.Province" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Email</label>
+                        <input asp-for="Player4.Email" class="form-control" />
+                        <span asp-validation-for="Player4.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label">Phone</label>
+                        <input asp-for="Player4.Phone" class="form-control" />
+                        <span asp-validation-for="Player4.Phone" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    @* <p class="title">Player 1</p>
 
     <div class="form-field">
         <label for="Player1.PlayerName"class="form-label">Player Name</label>
@@ -141,7 +333,7 @@
         <label for="Player4.Phone"class="form-label">Phone</label>
         <input asp-for="Player4.Phone" class="form-control"/>
         <span asp-validation-for="Player4.Phone" class="text-danger"></span>
-    </div>
+    </div> *@
     <div class="form-field">
         <button type="submit" class="btn btn-primary mb-3">Register</button>
     </div>

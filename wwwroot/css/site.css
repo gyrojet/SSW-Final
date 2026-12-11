@@ -2,12 +2,6 @@ html {
   font-size: 14px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
 .btn:focus,
 .btn:active:focus,
 .btn-link.nav-link:focus,
@@ -49,4 +43,130 @@ body {
   font-size: 40px;
   font-weight: bolder;
   justify-self: center;
+}
+
+.accordion-item {
+  border: 1px solid #dee2e6 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.accordion-item:first-of-type,
+.accordion-item:last-of-type {
+  border-radius: 8px !important;
+}
+
+.accordion-button {
+  border-radius: 8px;
+}
+
+.accordion-button:not(.collapsed) {
+  border-radius: 8px 8px 0 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1%;
+  margin: 0;
+  width: 35%;
+}
+
+.logo-image {
+  width: 15%;
+  max-width: 45px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-text {
+  width: 65%;
+  max-width: 130px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.user-name {
+  font-weight: bold;
+}
+
+footer {
+  display: flex;
+  align-items: space-between;
+  justify-content: space-between;
+}
+
+footer .container {
+  width: auto;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    width: 100%;
+  }
+  .navbar .container-fluid {
+    position: relative;
+    min-height: 55px;
+    flex-wrap: nowrap;
+  }
+
+  .logo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    margin: 0;
+  }
+
+  .logo-image {
+    width: 32px;
+    max-width: none;
+  }
+
+  .logo-text {
+    display: none;
+  }
+
+  .navbar .container-fluid > .d-flex {
+    margin-left: auto;
+    gap: 6px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .navbar .container-fluid > .d-flex form {
+    margin: 0;
+  }
+
+  .navbar .container-fluid > .d-flex .btn-link {
+    padding: 0;
+    font-size: 12px;
+  }
+  .navbar-toggler {
+    padding: 2px 5px;
+    transform: scale(0.85);
+  }
+
+  .navbar-toggler-icon {
+    width: 1.2em;
+    height: 1.2em;
+  }
+
+  .user-welcome {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 11px;
+  }
 }
