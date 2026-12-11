@@ -1,0 +1,41 @@
+@model ProjectDbStarter.ViewModels.EditPlayerVm;
+<h1>Edit Existing Player</h1>
+<div asp-validation-summary="All"></div>
+
+<form asp-action="EditPlayer" method="post">
+
+    <input type="hidden" asp-for="TeamId" />
+    <input type="hidden" asp-for="PlayerId" />
+
+    <div class="form-field">
+        <label for="Player1.PlayerName"class="form-label">Player Name</label>
+        <input asp-for="@Model.PlayerName" class="form-control"/>
+        <span asp-validation-for="@Model.PlayerName" class="text-danger"></span>
+    </div>
+
+    <div class="form-field">
+        <label for="Player1.City"class="form-label">City</label>
+        <input asp-for="@Model.City" class="form-control"/>
+        <span asp-validation-for="@Model.City" class="text-danger"></span>
+    </div>
+
+    <div class="form-field">
+        <label for="Player1.Province"class="form-label">Province</label>
+        <input asp-for="@Model.Province" class="form-control"/>
+        <span asp-validation-for="@Model.Province" class="text-danger"></span>
+    </div>
+
+    <div class="form-field">
+        <label for="Player1.Email"class="form-label">Email</label>
+        <input asp-for="@Model.Email" class="form-control" placeholder="name@example.com"/>
+        <span asp-validation-for="@Model.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-field">
+        <label for="Player1.Phone"class="form-label">Phone</label>
+        <input asp-for="@Model.Phone" class="form-control"/>
+        <span asp-validation-for="@Model.Phone" class="text-danger"></span>
+    </div>
+    <button action="submit" class="btn btn-primary">Update</button>
+    <a asp-action="ManagePlayers", asp-route-id="@Model.TeamId" class="btn btn-outline-secondary">Cancel</a>
+</form>

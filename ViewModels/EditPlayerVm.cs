@@ -4,6 +4,8 @@ namespace ProjectDbStarter.ViewModels
 {
     public class EditPlayerVm
     {
+        public int PlayerId { get; set; }
+        
         [Required]
         [StringLength(50)]
         public string PlayerName { get; set; } = "";

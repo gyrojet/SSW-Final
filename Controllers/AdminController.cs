@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Runtime.InteropServices;
 
 namespace ProjectDbStarter.Controllers
 {
@@ -255,6 +256,52 @@ public class AdminController : Controller
         }
 
         return View(team);
+    }
+
+    //not specified blatantly in use-cases but makes sense to implement
+    [HttpGet]
+    public IActionResult EditPlayer(int id)
+    {
+        var player = _db.Players.FirstOrDefault(p => p.PlayerId == id);
+        if(player == null)
+        {
+            return NotFound();
+        }
+
+        var vm = new EditPlayerVm();
+        vm.PlayerId = player.PlayerId;
+        vm.TeamId = player.PlayerId;
+        vm.PlayerName = player.PlayerName;
+        vm.City = player.City;
+        vm.Province = player.Province;
+        vm.Phone = player.Phone;
+        vm.Email = player.Email;
+        return View(vm);
+    }
+
+    [HttpPost]
+    public IActionResult EditPlayer(EditPlayerVm vm)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+
+        var player = _db.Players.FirstOrDefault(p => p.PlayerId == vm.PlayerId);
+        if(player == null)
+        {
+            return NotFound();
+        }
+
+        player.PlayerName = vm.PlayerName;
+        player.City = vm.City;
+        player.Province = vm.Province;
+        player.Email = vm.Phone;
+        player.Phone = vm.Phone;
+
+        _db.SaveChanges();
+
+        return RedirectToAction("ManagePlayers", new {id = vm.TeamId});
     }
 
     [HttpGet]
