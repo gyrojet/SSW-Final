@@ -1,9 +1,9 @@
 @using ProjectDbStarter.Models
 @model ProjectDbStarter.Models.Team
 <h1>Edit Team - @Model.TeamName</h1>
-@if(TempData["addError"] != null)
+@if(TempData["comms"] != null)
 {
-    <div class="text-danger">@TempData["addError"]</div>
+    <div class="text-danger">@TempData["comms"]</div>
 }
 
 <div>

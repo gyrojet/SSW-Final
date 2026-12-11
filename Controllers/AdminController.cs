@@ -314,7 +314,7 @@ public class AdminController : Controller
         }
         if(team.Players.Count >= AppConstants.MaxNumberOfPlayers)
         {
-            TempData["addError"] = "Teams max out at 4 players, an additional member cannot be added at this time.";
+            TempData["comms"] = "Teams max out at 4 players, an additional member cannot be added at this time.";
             return RedirectToAction("ManagePlayers", new {id = id});
         }
         var vm = new EditPlayerVm();
@@ -359,9 +359,25 @@ public class AdminController : Controller
     {
         if (ModelState.IsValid)
         {
+            //delete
             int teamId = player.TeamId;
             _db.Players.Remove(player);
             _db.SaveChanges();
+
+            //refund an invalid team
+            var team = _db.Teams.Include(p => p.Players).FirstOrDefault(t => t.TeamId == player.TeamId);
+            if (team == null)
+            {
+                return NotFound();
+            }
+            if(team.Players.Count() < 4)
+            {
+                team.RegistrationPaid = false;
+                team.PaymentDate = null;
+                _db.SaveChanges();
+                TempData["comms"] = 
+                    "This team has been temporarily refunded and may pay again once competition player requirements have been met.";
+            }
             
             return RedirectToAction("ManagePlayers", new {id = teamId});
         }
