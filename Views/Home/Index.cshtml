@@ -3,9 +3,36 @@
 }
 <!--TODO - Better initial index, make more visually appealing and have an entry button in the centre 
     I'm thinking it could go to the admin index for authorized users, and paid teams for public access?-->
+<section class="hero text-start text-white">
+    <div class="hero-content">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <h1 class="hero-title">Welcome back, @User.Identity.Name</h1>
+            <p class="hero-text">
+                Manage your bowling league in one place — register teams,
+                track payments and keep the season rolling.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-light hero-btn text-danger fw-bold" asp-controller="Team" asp-action="Register">+ Register a Team</a>
+                <a class="btn btn-outline-light hero-btn fw-semibold" href="/Team">View All Teams</a>
+            </div>
+        }
+        else
+        {
+            <h1 class="hero-title">Welcome to Bowlarara</h1>
+            <p class="hero-text">
+                Your home for league bowling. See which teams are signed up
+                and get your own team in the game.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-light hero-btn text-danger fw-bold" asp-controller="Team" asp-action="Paid">View Paid Teams</a>
+                <a class="btn btn-outline-light hero-btn fw-semibold" asp-controller="Auth" asp-action="Login">Login</a>
+            </div>
+        }
+    </div>
+</section>
+
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
     <p><a href="/Team">Team Page</a></p>
     <p><a asp-action="Index" asp-controller="Admin">Admin Index</a></p>
     <p><a asp-action="Logout" asp-controller="Auth">Logout Test</a></p>

@@ -12,6 +12,7 @@
             <th>Division Id</th>
             <th>Registration Paid?</th>
             <th>Payment Date</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -31,8 +32,6 @@
                     <a asp-controller="Admin" asp-action="EditTeam" asp-route-id="@item.TeamId" class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-pencil"></i>
                     </a>
-                </td>
-                <td>
                     <a asp-controller="Admin" asp-action="DeleteTeam" asp-route-id="@item.TeamId" class="btn btn-sm btn-outline-danger ms-1">
                         <i class="bi bi-trash"></i>
                     </a>
