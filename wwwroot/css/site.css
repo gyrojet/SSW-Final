@@ -107,6 +107,7 @@ footer .container {
 .hero {
   width: 100vw;
   margin-left: calc(50% - 50vw);
+  margin-bottom: 20px;
   background-color: #c4001f;
   background-image: url(../imgs/Hero.webp);
   background-size: cover;
@@ -218,7 +219,7 @@ table {
   color: #c26a00;
 }
 
-.btn-details {
+.btn {
   display: inline-block;
   padding: 0.35rem 0.9rem;
   border: 1px solid #d0142c;
@@ -229,7 +230,7 @@ table {
   text-decoration: none;
 }
 
-.btn-details:hover {
+.btn:hover {
   background: #d0142c;
   color: #fff;
 }

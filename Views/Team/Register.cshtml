@@ -1,12 +1,15 @@
 @using ProjectDbStarter.Models
 @model TeamRegisterVm
 
-<p class="title">Register a team</p>
+<section class="hero hero-short text-start text-white">
+    <h1 class="hero-title">Register a team</h1>
+    <p class="hero-text">Sign your team up for the season. You'll need a team name, a division and four players.</p>
+</section>
 <form asp-action="Register" asp-controller="Team" method="post">
     <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
     <div class="form-field">
         <label for="TeamName"class="form-label">Team Name:</label>
-        <input asp-for="TeamName" class="form-control" placeholder="name@example.com"/>
+        <input asp-for="TeamName" class="form-control"/>
         <span asp-validation-for="TeamName" class="text-danger"></span>
     </div>
     <div class="form-field">
@@ -48,7 +51,7 @@
 
                     <div class="form-field">
                         <label class="form-label">Email</label>
-                        <input asp-for="Player1.Email" class="form-control" />
+                        <input asp-for="Player1.Email" class="form-control"  placeholder="name@example.com"/>
                         <span asp-validation-for="Player1.Email" class="text-danger"></span>
                     </div>
 
@@ -95,7 +98,7 @@
 
                     <div class="form-field">
                         <label class="form-label">Email</label>
-                        <input asp-for="Player2.Email" class="form-control" />
+                        <input asp-for="Player2.Email" class="form-control"  placeholder="name@example.com"/>
                         <span asp-validation-for="Player2.Email" class="text-danger"></span>
                     </div>
 
@@ -142,7 +145,7 @@
 
                     <div class="form-field">
                         <label class="form-label">Email</label>
-                        <input asp-for="Player3.Email" class="form-control" />
+                        <input asp-for="Player3.Email" class="form-control"  placeholder="name@example.com"/>
                         <span asp-validation-for="Player3.Email" class="text-danger"></span>
                     </div>
 
@@ -189,7 +192,7 @@
 
                     <div class="form-field">
                         <label class="form-label">Email</label>
-                        <input asp-for="Player4.Email" class="form-control" />
+                        <input asp-for="Player4.Email" class="form-control"  placeholder="name@example.com"/>
                         <span asp-validation-for="Player4.Email" class="text-danger"></span>
                     </div>
 
@@ -203,139 +206,8 @@
             </div>
         </div>
     </div>
-
-
-
-
-    @* <p class="title">Player 1</p>
-
     <div class="form-field">
-        <label for="Player1.PlayerName"class="form-label">Player Name</label>
-        <input asp-for="Player1.PlayerName" class="form-control"/>
-        <span asp-validation-for="Player1.PlayerName" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player1.City"class="form-label">City</label>
-        <input asp-for="Player1.City" class="form-control"/>
-        <span asp-validation-for="Player1.City" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player1.Province"class="form-label">Province</label>
-        <input asp-for="Player1.Province" class="form-control"/>
-        <span asp-validation-for="Player1.Province" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player1.Email"class="form-label">Email</label>
-        <input asp-for="Player1.Email" class="form-control" placeholder="name@example.com"/>
-        <span asp-validation-for="Player1.Email" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player1.Phone"class="form-label">Phone</label>
-        <input asp-for="Player1.Phone" class="form-control"/>
-        <span asp-validation-for="Player1.Phone" class="text-danger"></span>
-    </div>
-
-    <p class="title">Player 2</p>
-
-    <div class="form-field">
-        <label for="Player2.PlayerName"class="form-label">Player Name</label>
-        <input asp-for="Player2.PlayerName" class="form-control"/>
-        <span asp-validation-for="Player2.PlayerName" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player2.City"class="form-label">City</label>
-        <input asp-for="Player2.City" class="form-control"/>
-        <span asp-validation-for="Player2.City" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player2.Province"class="form-label">Province</label>
-        <input asp-for="Player2.Province" class="form-control"/>
-        <span asp-validation-for="Player2.Province" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player2.Email"class="form-label">Email</label>
-        <input asp-for="Player2.Email" class="form-control" placeholder="name@example.com"/>
-        <span asp-validation-for="Player2.Email" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player2.Phone"class="form-label">Phone</label>
-        <input asp-for="Player2.Phone" class="form-control"/>
-        <span asp-validation-for="Player2.Phone" class="text-danger"></span>
-    </div>
-
-    <p class="title">Player 3</p>
-
-    <div class="form-field">
-        <label for="Player3.PlayerName"class="form-label">Player Name</label>
-        <input asp-for="Player3.PlayerName" class="form-control"/>
-        <span asp-validation-for="Player3.PlayerName" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player3.City"class="form-label">City</label>
-        <input asp-for="Player3.City" class="form-control"/>
-        <span asp-validation-for="Player3.City" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player3.Province"class="form-label">Province</label>
-        <input asp-for="Player3.Province" class="form-control"/>
-        <span asp-validation-for="Player3.Province" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player3.Email"class="form-label">Email</label>
-        <input asp-for="Player3.Email" class="form-control" placeholder="name@example.com"/>
-        <span asp-validation-for="Player3.Email" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player3.Phone"class="form-label">Phone</label>
-        <input asp-for="Player3.Phone" class="form-control"/>
-        <span asp-validation-for="Player3.Phone" class="text-danger"></span>
-    </div>
-
-    <p class="title">Player 4</p>
-
-    <div class="form-field">
-        <label for="Player4.PlayerName"class="form-label">Player Name</label>
-        <input asp-for="Player4.PlayerName" class="form-control"/>
-        <span asp-validation-for="Player4.PlayerName" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player4.City"class="form-label">City</label>
-        <input asp-for="Player4.City" class="form-control"/>
-        <span asp-validation-for="Player4.City" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player4.Province"class="form-label">Province</label>
-        <input asp-for="Player4.Province" class="form-control"/>
-        <span asp-validation-for="Player4.Province" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player4.Email"class="form-label">Email</label>
-        <input asp-for="Player4.Email" class="form-control" placeholder="name@example.com"/>
-        <span asp-validation-for="Player4.Email" class="text-danger"></span>
-    </div>
-
-    <div class="form-field">
-        <label for="Player4.Phone"class="form-label">Phone</label>
-        <input asp-for="Player4.Phone" class="form-control"/>
-        <span asp-validation-for="Player4.Phone" class="text-danger"></span>
-    </div> *@
-    <div class="form-field">
-        <button type="submit" class="btn btn-primary mb-3">Register</button>
+        <button type="submit" class="btn">Register</button>
     </div>
 </form>
 

@@ -1,3 +1,6 @@
+@* /////Styled///// *@
+
+
 @using ProjectDbStarter.Models
 @model ProjectDbStarter.ViewModels.TeamPaidVm
 
@@ -36,7 +39,7 @@
                     </span>
                 </td>
                 <td>@item.PaymentDate</td>
-                <td><a class="btn-details" asp-action="Details" asp-route-id="@item.TeamId">Details</a></td>
+                <td><a class="btn" asp-action="Details" asp-route-id="@item.TeamId">Details</a></td>
             </tr>
         }
     </tbody>
