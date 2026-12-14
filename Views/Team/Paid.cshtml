@@ -36,9 +36,13 @@
                 <td>    
                     <span class="status-badge @(item.RegistrationPaid ? "paid" : "unpaid")">
                         @(item.RegistrationPaid ? "Paid" : "Unpaid")
-                    </span>
-                </td>
-                <td>@item.PaymentDate</td>
+                    
+                @if(item.PaymentDate == null){
+                    //inaccessible, but for null controls
+                    <td>-----</td>
+                }else{
+                    <td>@item.PaymentDate.Value.ToString("yyyy-MM-dd")</td>
+                }
                 <td><a class="btn" asp-action="Details" asp-route-id="@item.TeamId">Details</a></td>
             </tr>
         }
