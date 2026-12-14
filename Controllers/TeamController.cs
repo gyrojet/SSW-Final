@@ -21,7 +21,7 @@ namespace ProjectDbStarter.Controllers
             var options = new List<SelectListItem>();
             var divisions = _db.Divisions.ToList();
 
-            foreach(var d in divisions)
+            foreach (var d in divisions)
             {
                 options.Add(new SelectListItem
                 {
@@ -83,7 +83,13 @@ namespace ProjectDbStarter.Controllers
         public IActionResult Register()
         {
             var vm = new TeamRegisterVm();
+            var teams = _db.Teams.ToList();
             vm.DivisionOptions = BuildDivisionOptions();
+            int teamsCount = teams.Count();
+            if (teamsCount == AppConstants.MaxTeamLimit)
+            {
+                vm.isTeamsListFull = true;
+            }
             return View(vm);
         }
 

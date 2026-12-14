@@ -16,6 +16,7 @@ namespace ProjectDbStarter.Models
         public PlayerRegisterVm Player2 { get; set; } = new();
         public PlayerRegisterVm Player3 { get; set; } = new();
         public PlayerRegisterVm Player4 { get; set; } = new();
+        public bool isTeamsListFull { get; set; } = false;
         public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];
     }
 }
