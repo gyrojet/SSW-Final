@@ -1,3 +1,5 @@
+@* /////Styled///// *@
+
 @using System.Globalization
 @model SummaryVm
 
@@ -24,8 +26,8 @@
 <h1>Tournament Summary</h1>
 <h4>Total</h4>
 
-<table class="table table-striped table-bordered">
-    <tr>
+<table class="table table-bordered align-middle">
+    <tr class="table-light">
         <th>Total # of Teams</th>
         <th>Teams with 4 Players</th>
         <th>Teams with less than 4 Players</th>
@@ -37,14 +39,14 @@
     </tr>
 
     <tr>
-        <td>@Model.TotalTeams</td>
-        <td>@Model.TeamsWithFourPlayers</td>
-        <td>@Model.TeamsWithLessThanFourPlayers</td>
-        <td>@Model.PaidTeams</td>
-        <td>@Model.UnpaidTeams</td>
-        <td>@Model.SpacesRemaining</td>
-        <td>@Model.TotalPlayers</td>
-        <td>@Model.RegistrationFees.ToString("C2")</td>
+        <td><span class="badge">@Model.TotalTeams</span></td>
+        <td><span class="badge">@Model.TeamsWithFourPlayers</span></td>
+        <td><span class="badge">@Model.TeamsWithLessThanFourPlayers</span></td>
+        <td><span class="badge">@Model.PaidTeams</span></td>
+        <td><span class="badge">@Model.UnpaidTeams</span></td>
+        <td><span class="badge">@Model.SpacesRemaining</span></td>
+        <td><span class="badge">@Model.TotalPlayers</span></td>
+        <td><span class="badge">@Model.RegistrationFees.ToString("C2")</span></td>
     </tr>
 </table>
 

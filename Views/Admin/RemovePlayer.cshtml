@@ -1,3 +1,5 @@
+@* /////Styled///// *@
+
 @model ProjectDbStarter.Models.Player;
 
 <form asp-action="RemovePlayer" method="post">
@@ -9,8 +11,8 @@
     <input type="hidden" asp-for="Email"/>
     <input type="hidden" asp-for="Phone"/>
     <!--I like the consistency of this format so just using hidden inputs-->
-    <table class="table table-striped table-bordered">
-        <thead>
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
             <tr>
                 <th>Player ID</th>
                 <th>Player Name</th>
@@ -20,7 +22,7 @@
         </thead>
         <tbody>
             <tr>
-                <td>@Model.PlayerId</td>
+                <td><span class="badge">@Model.PlayerId</span></td>
                 <td>@Model.PlayerName</td>
                 <td>@Model.City</td>
                 <td>@Model.Province</td>
@@ -28,5 +30,5 @@
         </tbody>
     </table>
     <button type="submit" class="btn btn-danger">Remove</button>
-    <a asp-action="ManagePlayers" asp-route-id="@Model.TeamId" class="btn btn-primary">Return to Players</a>
+    <a asp-action="ManagePlayers" asp-route-id="@Model.TeamId" class="btn">Return to Players</a>
 </form>
