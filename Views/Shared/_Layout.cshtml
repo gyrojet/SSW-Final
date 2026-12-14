@@ -57,12 +57,12 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Paid">Paid Teams</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Register">Register Now!</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Register">Register Team</a>
                         </li>
                     @if(User.HasClaim("IsAdmin", "true"))
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">Filtered Team List</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Index">View All Teams</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="CreateTeam">Create Team</a>

@@ -15,7 +15,7 @@
                 track payments and keep the season rolling.
             </p>
             <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-light hero-btn text-danger fw-bold" asp-controller="Team" asp-action="Register">+ Register a Team</a>
+                <a class="btn btn-light hero-btn text-danger fw-bold" asp-controller="Admin" asp-action="CreateTeam">+ Create a Team</a>
                 <a class="btn btn-light hero-btn text-danger fw-bold" href="/Admin">View All Teams</a>
             </div>
         }
@@ -33,11 +33,3 @@
         }
     </div>
 </section>
-
-<div class="text-center">
-    <p><a href="/Team">Team Page</a></p>
-    <p><a asp-action="Index" asp-controller="Admin">Admin Index</a></p>
-    <p><a asp-action="Logout" asp-controller="Auth">Logout Test</a></p>
-    <p><a asp-controller="Team" asp-action="Register">Register a Team</a></p>
-    <p><a asp-controller="Team" asp-action="Paid">View Paid Teams</a></p>
-</div>
