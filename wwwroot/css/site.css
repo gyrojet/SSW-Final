@@ -238,6 +238,18 @@ table {
   color: #fff;
 }
 
+.markAsPaid {
+  background-color: #fff;
+  border-color: #8d9096;
+  color: #8d9096;
+}
+
+.markAsPaid:hover {
+  background-color: #8d9096;
+  border-color: #fff;
+  color: #fff;
+}
+
 @media (min-width: 768px) {
   html {
     font-size: 16px;

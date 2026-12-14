@@ -70,7 +70,7 @@
             </a> 
             @if (!Model.RegistrationPaid)
                     {
-                        <a asp-controller="Admin" asp-action="MarkPaid" asp-route-id="@Model.TeamId" class="btn btn-sm btn-outline-success">
+                        <a asp-controller="Admin" asp-action="MarkPaid" asp-route-id="@Model.TeamId" class="btn markAsPaid btn-sm btn-outline-success">
                             <i class="bi bi-check"></i> Mark As Paid
                         </a>
                     }    
