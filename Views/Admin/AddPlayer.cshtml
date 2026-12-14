@@ -1,3 +1,5 @@
+@* /////Styled///// *@
+
 @model ProjectDbStarter.ViewModels.EditPlayerVm;
 <h1>Add a New Player</h1>
 <div asp-validation-summary="All"></div>
@@ -35,7 +37,7 @@
         <input asp-for="@Model.Phone" class="form-control"/>
         <span asp-validation-for="@Model.Phone" class="text-danger"></span>
     </div>
-    <button action="submit" class="btn btn-primary">Add</button>
+    <button action="submit" class="btn">Add</button>
     <a asp-action="ManagePlayers", asp-route-id="@Model.TeamId" class="btn btn-outline-secondary">Cancel</a>
 </form>
     
