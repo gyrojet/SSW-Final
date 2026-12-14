@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ProjectDbStarter.Models
 {
@@ -15,5 +16,6 @@ namespace ProjectDbStarter.Models
         public PlayerRegisterVm Player2 { get; set; } = new();
         public PlayerRegisterVm Player3 { get; set; } = new();
         public PlayerRegisterVm Player4 { get; set; } = new();
+        public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];
     }
 }

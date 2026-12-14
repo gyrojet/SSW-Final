@@ -16,6 +16,24 @@ namespace ProjectDbStarter.Controllers
             _db = db;
         }
 
+        public IEnumerable<SelectListItem> BuildDivisionOptions()
+        {
+            var options = new List<SelectListItem>();
+            var divisions = _db.Divisions.ToList();
+
+            foreach(var d in divisions)
+            {
+                options.Add(new SelectListItem
+                {
+                    //this could end up being an issue parsing back and forth?
+                    Value = d.DivisionId.ToString(),
+                    Text = d.DivisionName
+                });
+            }
+
+            return options;
+        }
+
         [Authorize(Policy = "AdminOnly")]
         public IActionResult Index()
         {
@@ -64,7 +82,9 @@ namespace ProjectDbStarter.Controllers
         [HttpGet]
         public IActionResult Register()
         {
-            return View(new TeamRegisterVm());
+            var vm = new TeamRegisterVm();
+            vm.DivisionOptions = BuildDivisionOptions();
+            return View(vm);
         }
 
         [HttpPost]
@@ -112,24 +132,6 @@ namespace ProjectDbStarter.Controllers
             _db.SaveChanges();
 
             return RedirectToAction("Details", new { id = team.TeamId });
-        }
-
-        public IEnumerable<SelectListItem> BuildDivisionOptions()
-        {
-            var options = new List<SelectListItem>();
-            var divisions = _db.Divisions.ToList();
-
-            foreach (var d in divisions)
-            {
-                //this could end up being an issue parsing back and forth?
-                options.Add(new SelectListItem
-                {
-                    Value = d.DivisionId.ToString(),
-                    Text = d.DivisionName
-                });
-            }
-
-            return options;
         }
     }
 }

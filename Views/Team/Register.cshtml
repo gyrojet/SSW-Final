@@ -15,8 +15,10 @@
         <span asp-validation-for="TeamName" class="text-danger"></span>
     </div>
     <div class="form-field">
-        <label for="DivisionId"class="form-label">Division</label>
-        <input asp-for="DivisionId" class="form-control" type="number" min="1" max="5"/>
+        <label for="DivisionId"class="form-label">Division ID:</label>
+        <select asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
+            <option value="">-- Select a Category --</option>
+        </select>
         <span asp-validation-for="DivisionId" class="text-danger"></span>
     </div>
     <div class="accordion" id="playersAccordion">
