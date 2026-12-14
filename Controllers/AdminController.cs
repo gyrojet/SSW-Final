@@ -128,6 +128,13 @@ public class AdminController : Controller
     public IActionResult CreateTeam()
     {
         var vm = new EditTeamVm();
+        var teams = _db.Teams.ToList();
+        if (teams.Count() == AppConstants.MaxTeamLimit)
+        {
+            vm.isTeamsListFull = true;
+        }else{
+            vm.isTeamsListFull = false;
+        }
         vm.DivisionOptions = BuildDivisionOptions();
         return View(vm);
     }
@@ -138,6 +145,7 @@ public class AdminController : Controller
             if (!ModelState.IsValid)
             {
                 return View(vm);
+
             }
             var teams = _db.Teams.ToList();
             if (teams.Count() == AppConstants.MaxTeamLimit)

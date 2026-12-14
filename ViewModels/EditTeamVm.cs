@@ -18,5 +18,6 @@ namespace ProjectDbStarter.ViewModels
         public DateTime? PaymentDate { get; set; }
         public List<Player> Players { get; set; } = new List<Player>();
         public IEnumerable<SelectListItem> DivisionOptions { get; set; } = [];
+        public bool isTeamsListFull {get; set;} = false;
     }
 }
