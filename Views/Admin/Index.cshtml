@@ -7,13 +7,13 @@
         <div class="text-danger">@TempData["addErr"]</div>
     }
 <form method="get">
-    <div>
+    <div class="form-field">
         Division ID: 
         <select asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
             <option value="">All Divisions</option>
         </select>
     </div>
-    <div>
+    <div class="form-field">
         Registration Status: 
         <select asp-for="RegistrationPaid" class="form-select">
             <option value="">All Teams</option>
@@ -21,7 +21,9 @@
             <option value="false">Unpaid Teams</option>
         </select>
     </div>
-    <button action="submit" class="btn btn-secondary">Filter Display</button>
+    <div class="form-field">
+        <button action="submit" class="btn">Filter Display</button>
+    </div>
 </form>
 <table class="table table-striped table-bordered align-middle">
     <thead class="table-light">
