@@ -102,6 +102,8 @@ public class AdminController : Controller
     {
         var teams = _db.Teams.ToList();
 
+        int activeTeams = teams.Count();
+
         if (divisionId.HasValue)
         {
             teams = teams.Where(t => t.DivisionId == divisionId).ToList();
@@ -117,7 +119,7 @@ public class AdminController : Controller
         vm.DivisionOptions = BuildDivisionOptions();
         vm.DivisionId = divisionId;
         vm.RegistrationPaid = registrationPaid;
-        vm.remTeams = TeamsLimit - teams.Count(); 
+        vm.remTeams = TeamsLimit - activeTeams; 
   
         return View(vm);
     }
