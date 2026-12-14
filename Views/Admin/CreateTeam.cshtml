@@ -1,18 +1,21 @@
+@* /////Styled///// *@
+
 @model ProjectDbStarter.ViewModels.EditTeamVm;
 
 <h1>Add a New Team</h1>
 <div asp-validation-summary="All"></div>
 <form asp-action="CreateTeam" method ="post">
     <div class="form-field">
-        <label asp-for="TeamName" class="form-label"></label>
+        <label asp-for="TeamName" class="form-label">Team Name:</label>
         <input asp-for="TeamName" class="form-control"/>
         <span asp-validation-for="TeamName" class="text-danger"></span>
     </div>
-    <div>
+    <div class="form-field">
         <label class="form-label">Division ID:</label> 
         <select asp-for="DivisionId" asp-items="Model.DivisionOptions" class="form-select">
             <option value="">-- Select a Category --</option>
         </select>
     </div> 
-    <button action="submit" class="btn btn-primary">Create New Team</button>
+    <button action="submit" class="btn">Create New Team</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
 </form>

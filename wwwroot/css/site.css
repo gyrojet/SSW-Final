@@ -234,6 +234,9 @@ table {
   background: #d0142c;
   color: #fff;
 }
+.btn-danger {
+  color: #fff;
+}
 
 @media (min-width: 768px) {
   html {
