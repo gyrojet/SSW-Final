@@ -53,7 +53,7 @@
                 @if(team.PaymentDate == null){
                     <td>-----</td>
                 }else{
-                    <td>@team.PaymentDate</td>
+                    <td>@team.PaymentDate.Value.ToString("yyyy-MM-dd")</td>
                 }
                 <td>
                     <a asp-controller="Admin" asp-action="EditTeam" asp-route-id="@team.TeamId" class="btn btn-sm btn-outline-secondary">
