@@ -146,7 +146,6 @@ public class AdminController : Controller
             {
                 vm.DivisionOptions = BuildDivisionOptions();
                 return View(vm);
-
             }
             var teams = _db.Teams.ToList();
             if (teams.Count() == AppConstants.MaxTeamLimit)
