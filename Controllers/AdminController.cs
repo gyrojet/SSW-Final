@@ -144,6 +144,7 @@ public class AdminController : Controller
     {
             if (!ModelState.IsValid)
             {
+                vm.DivisionOptions = BuildDivisionOptions();
                 return View(vm);
 
             }
