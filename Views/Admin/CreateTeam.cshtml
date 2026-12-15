@@ -3,15 +3,8 @@
 @model ProjectDbStarter.ViewModels.EditTeamVm;
 
 <h1>Add a New Team</h1>
-@if (Model.isTeamsListFull)
-{
-    <div class="alert alert-danger" role="alert">
-        Sorry, the tournament is full—you can't register a team.
-    </div>
-}
-<div asp-validation-summary="All" class="alert alert-danger"></div>
+
 <form asp-action="CreateTeam" method ="post">
-<fieldset disabled="@(Model.isTeamsListFull ? "disabled" : null)">
     <div class="form-field">
         <label asp-for="TeamName" class="form-label">Team Name:</label>
         <input asp-for="TeamName" class="form-control"/>
@@ -25,5 +18,4 @@
     </div> 
     <button action="submit" class="btn">Create New Team</button>
     <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-</fieldset>
 </form>
