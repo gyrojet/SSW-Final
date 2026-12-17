@@ -103,6 +103,7 @@ namespace ProjectDbStarter.Controllers
 
             if (!ModelState.IsValid)
             {
+                vm.DivisionOptions = BuildDivisionOptions();
                 return View(vm);
             }
 
