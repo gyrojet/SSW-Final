@@ -12,7 +12,8 @@ namespace ProjectDbStarter.ViewModels
         [Required]
         [StringLength(50, MinimumLength = 2)]
         public string TeamName { get; set; } = "";
-        [Range(1, 5)]
+        [Required(ErrorMessage="Division is invalid.")]
+        [Range(1, 5, ErrorMessage = "Division is invalid.")]
         public int DivisionId { get; set; }
         public bool RegistrationPaid { get; set; }
         public DateTime? PaymentDate { get; set; }

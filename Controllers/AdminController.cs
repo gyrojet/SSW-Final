@@ -28,7 +28,6 @@ public class AdminController : Controller
         {
             options.Add(new SelectListItem
             {
-                //this could end up being an issue parsing back and forth?
                 Value = d.DivisionId.ToString(),
                 Text = d.DivisionName
             });
@@ -144,6 +143,7 @@ public class AdminController : Controller
     {
             if (!ModelState.IsValid)
             {
+                vm.DivisionOptions = BuildDivisionOptions();
                 return View(vm);
             }
             var teams = _db.Teams.ToList();
@@ -191,6 +191,7 @@ public class AdminController : Controller
     {
         if (!ModelState.IsValid)
         {
+            vm.DivisionOptions = BuildDivisionOptions();
             return View(vm);
         }
         
