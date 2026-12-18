@@ -104,12 +104,34 @@ footer .container {
   margin: 0;
 }
 
-.hero {
+.hero1 {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-bottom: 20px;
   background-color: #c4001f;
   background-image: url(../imgs/Hero.webp);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  padding: 3.5rem 3rem;
+}
+.hero2 {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 20px;
+  background-color: #c4001f;
+  background-image: url(../imgs/Hero2.png);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  padding: 3.5rem 3rem;
+}
+.hero3 {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 20px;
+  background-color: #c4001f;
+  background-image: url(../imgs/Hero3.png);
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;

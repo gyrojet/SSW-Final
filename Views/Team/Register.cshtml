@@ -3,17 +3,17 @@
 @using ProjectDbStarter.Models
 @model TeamRegisterVm
 
-@if (Model.isTeamsListFull)
-{
-    <div class="alert alert-danger" role="alert">
-        Sorry, the tournament is full—you can't register a team.
-    </div>
-}
 <fieldset disabled="@(Model.isTeamsListFull ? "disabled" : null)">
-    <section class="hero hero-short text-start text-white">
+    <section class="hero2 hero-short text-start text-white">
         <h1 class="hero-title">Register a team</h1>
         <p class="hero-text">Sign your team up for the season. You'll need a team name, a division and four players.</p>
     </section>
+    @if (Model.isTeamsListFull)
+    {
+        <div class="alert alert-danger" role="alert">
+            Sorry, the tournament is full—you can't register a team.
+        </div>
+    }
     <form asp-action="Register" asp-controller="Team" method="post">
         <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
         <div class="form-field">

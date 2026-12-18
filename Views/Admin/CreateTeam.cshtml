@@ -1,14 +1,17 @@
 @* /////Styled///// *@
 
 @model ProjectDbStarter.ViewModels.EditTeamVm;
-
-<h1>Add a New Team</h1>
+<section class="hero3 hero-short text-start text-white">
+    <h1 class="hero-title">Create a team</h1>
+    <p class="hero-text">Create a teams for the users. You'll need a team name, a division.</p>
+</section>
 @if (Model.isTeamsListFull)
 {
     <div class="alert alert-danger" role="alert">
         Sorry, the tournament is full—you can't register a team.
     </div>
 }
+<h1>Add a New Team</h1>
 <form asp-action="CreateTeam" method ="post">
 <fieldset disabled="@(Model.isTeamsListFull ? "disabled" : null)">
     <div class="form-field">
