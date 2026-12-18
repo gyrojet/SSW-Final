@@ -306,7 +306,7 @@ public class AdminController : Controller
         player.PlayerName = vm.PlayerName;
         player.City = vm.City;
         player.Province = vm.Province;
-        player.Email = vm.Phone;
+        player.Email = vm.Email;
         player.Phone = vm.Phone;
 
         _db.SaveChanges();
