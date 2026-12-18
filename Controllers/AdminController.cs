@@ -280,7 +280,7 @@ public class AdminController : Controller
 
         var vm = new EditPlayerVm();
         vm.PlayerId = player.PlayerId;
-        vm.TeamId = player.PlayerId;
+        vm.TeamId = player.TeamId;
         vm.PlayerName = player.PlayerName;
         vm.City = player.City;
         vm.Province = player.Province;
@@ -311,7 +311,7 @@ public class AdminController : Controller
 
         _db.SaveChanges();
 
-        return RedirectToAction("ManagePlayers", new {id = vm.TeamId});
+        return RedirectToAction("EditTeam", new {id = vm.TeamId});
     }
 
     [HttpGet]
@@ -369,6 +369,7 @@ public class AdminController : Controller
     {
         if (ModelState.IsValid)
         {
+            
             //delete
             int teamId = player.TeamId;
             _db.Players.Remove(player);
@@ -380,7 +381,8 @@ public class AdminController : Controller
             {
                 return NotFound();
             }
-            if(team.Players.Count() < 4)
+            
+            if(team.Players.Count() < AppConstants.MaxNumberOfPlayers && team.RegistrationPaid == true)
             {
                 team.RegistrationPaid = false;
                 team.PaymentDate = null;
