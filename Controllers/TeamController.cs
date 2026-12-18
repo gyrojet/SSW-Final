@@ -34,14 +34,6 @@ namespace ProjectDbStarter.Controllers
             return options;
         }
 
-        [Authorize(Policy = "AdminOnly")]
-        public IActionResult Index()
-        {
-            var teams = _db.Teams.ToList();
-
-            return View(teams);
-        }
-
         public IActionResult Paid()
         {
             List<Team> teams = _db.Teams.ToList();
